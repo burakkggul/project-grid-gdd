@@ -1,0 +1,63 @@
+# 07 · Kapsam ve yol haritası
+
+## 1. MVP kapsamı
+Her özellik ilgili GDD bölümüne bağlıdır. Bu listede olmayan hiçbir şey MVP'ye girmez.
+
+| # | Özellik | Bölüm |
+|---|---|---|
+| 1 | Çekirdek motor: hamle, birleşme, skor, kombo, RNG, oyun sonu | [01 §2–7, §9](01-core-rules.md) |
+| 2 | 7 günün kuralı (duvar, çarpan, taş, joker, 5×5, karışık) | [01 §8](01-core-rules.md#8-günün-kuralları-haftalık-takvim-utc-günü) |
+| 3 | Günlük bulmaca, tek resmî deneme, devam etme | [02 §1](02-daily-and-competition.md#1-günlük-döngü) |
+| 4 | Bulmaca üretici + zorluk botu | [02 §2](02-daily-and-competition.md#2-bulmaca-üretimi) |
+| 5 | Sunucuda hamle doğrulaması | [02 §9](02-daily-and-competition.md#9-hile-önleme), [05 §4](05-tech-overview.md#4-backend) |
+| 6 | Global, ülke ve arkadaş sıralaması + yüzdelik dilim | [02 §3](02-daily-and-competition.md#3-sıralamalar) |
+| 7 | Meydan okuma linki (App Links + Install Referrer) | [02 §4](02-daily-and-competition.md#4-meydan-okuma-challenge-linki), [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki) |
+| 8 | Seri + seri dondurucu | [02 §6](02-daily-and-competition.md#6-seri-streak) |
+| 9 | Metin/emoji paylaşım kartı | [02 §7](02-daily-and-competition.md#7-paylaşım-kartı) |
+| 10 | Pratik modu (çevrimdışı, undo var) | [01 §8](01-core-rules.md#8-günün-kuralları-haftalık-takvim-utc-günü), [03](03-ux-ui.md) |
+| 11 | Ana, oyun, sonuç, sıralama, profil/ayarlar ekranları | [03 §1–2](03-ux-ui.md) |
+| 12 | Tutorial | [03 §5](03-ux-ui.md#5-tutorial-ilk-açılış) |
+| 13 | Animasyon, titreşim, ses efektleri | [03 §4](03-ux-ui.md#4-geri-bildirim-ve-titreşim-haptics), [04](04-art-audio.md) |
+| 14 | Açık/koyu tema, renk körlüğü dostu palet | [04 §1](04-art-audio.md#1-görsel-yön), [03 §6](03-ux-ui.md#6-erişilebilirlik) |
+| 15 | TR + EN yerelleştirme | [03 §7](03-ux-ui.md#7-yerelleştirme) |
+| 16 | Anonim hesap + Google bağlama | [05 §4](05-tech-overview.md#4-backend) |
+| 17 | Analitik eventleri + Crashlytics | [06 §5](06-monetization-analytics.md#5-analitik) |
+
+## 2. Kapsam dışı (MVP'de yok)
+- Haftalık lig, tekrar izleme, arşiv → **v1.1**
+- Kozmetik mağaza, ödüllü reklam → **v1.1**
+- Görsel (PNG) paylaşım kartı, müzik → **v1.1**
+- iOS → **v1.2**
+- Roguelite modu ve ghost PvP → **v2**
+- Gerçek zamanlı PvP → planlanmıyor
+- Rehber/sosyal ağ ile arkadaş bulma, sohbet → planlanmıyor
+- Tablet için özel düzen → planlanmıyor
+
+## 3. Kilometre taşları
+Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni biri için kabaca tahmindir.
+
+| # | Kilometre taşı | Süre | Bitti sayılması için |
+|---|---|---|---|
+| **M0** | Kurulum + `core` | 1. hafta | Flutter/Android Studio kurulu. `core` paketi testleriyle hazır, CLI'dan oynanabiliyor. Referans vektörler geçiyor. |
+| **M1** | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. |
+| **M2** | Günlük mod + online | 4–5. hafta | Firebase, doğrulama servisi, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
+| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki, tutorial, TR/EN, analitik, Crashlytics, ses |
+| **M4** | Kapalı test | 7–8. hafta | Play Console hesabı, imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
+| **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
+| v1.1 | Lig, tekrar, arşiv, kozmetik | +4–6 hafta | KPI'lara göre önceliklendirilir |
+| v1.2 | iOS | +2–3 hafta | Apple Developer hesabı, TestFlight, App Store incelemesi, Universal Links |
+| v2 | Roguelite + ghost PvP | — | Ayrı bir GDD eki ile tasarlanır |
+
+### Kritik yol notları
+- **Kapalı test şartı:** Yeni kişisel Play geliştirici hesaplarında production'a çıkmadan önce kapalı testte en az 12 testçinin 14 gün boyunca katılmış olması gerekiyor (güncel şart, başvuru sırasında tekrar kontrol edilecek). Testçi listesini **M1'de** toplamaya başla. Bu testçiler aynı zamanda ilk sıralama topluluğu olacak.
+- **Alan adı** M2'den önce alınmalı (App Links ve meydan okuma sayfası için).
+- **Gizlilik politikası** sayfası ve Play "Veri güvenliği" formu M4'te zorunlu.
+
+## 4. Riskler
+| Risk | Olasılık | Etki | Azaltma |
+|---|---|---|---|
+| Çekirdek döngü eğlenceli değil | Orta | Yüksek | M1'deki eğlence testi. Sunucuya yatırım yapmadan önce karar verilir. |
+| Az oyuncu, boş sıralama | Yüksek | Orta | Yüzdelik dilim gösterimi, arkadaş sıralaması öne çıkar, kapalı test topluluğu |
+| Flutter öğrenme eğrisi takvimi kaydırır | Orta | Orta | M0–M1'e tampon. Kapsam kesilir, takvim uzatılmaz. |
+| Hile/çözücü botlar | Orta | Orta | [02 §9](02-daily-and-competition.md#9-hile-önleme) |
+| Mekanik kolayca kopyalanır | Yüksek | Düşük | Asıl değer topluluk ve seride; mekanik değil |

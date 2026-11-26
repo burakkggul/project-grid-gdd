@@ -1,0 +1,120 @@
+# 03 · UX / UI
+
+## 1. Ekran akışı
+
+```
+İlk açılış ──► Tutorial (3 adım) ──► İsim seç ──┐
+                                                ▼
+                     ┌──────────────── Ana ekran ─────────────────┐
+                     │                    │            │          │
+               Günün bulmacası          Pratik       Arşiv     Sıralama
+                     │                    │            │          │
+                     ▼                    ▼            ▼          │
+                 Oyun ekranı ◄────────────┴────────────┘          │
+                     │                                            │
+                     ▼                                            │
+                 Sonuç ekranı ──► Paylaş / Meydan oku / Sıralama ─┘
+
+Meydan okuma linki ──► (yükleme yoksa Play Store) ──► Meydan okuma ekranı ──► Oyun ekranı
+Profil / Ayarlar: ana ekranın sağ üst köşesinden
+```
+
+## 2. Wireframe'ler (kaba)
+
+### Ana ekran
+```
+┌──────────────────────────────┐
+│ 🔥 12 gün          👤  ⚙️    │
+│                              │
+│  ┌────────────────────────┐  │
+│  │  #142 · SALI           │  │
+│  │  Günün kuralı: Duvarlar│  │
+│  │  [ mini tahta görseli ]│  │
+│  │                        │  │
+│  │      [  OYNA  ]        │  │
+│  └────────────────────────┘  │
+│  Sonraki bulmaca: 14:32:10   │
+│                              │
+│  [ Pratik ]     [ Arşiv ]    │
+│  [ Sıralama ]   [ Lig ] (1.1)│
+└──────────────────────────────┘
+```
+Bugünün bulmacası oynandıysa büyük kartta "OYNA" yerine skor, yüzdelik ve "Paylaş" görünür.
+
+### Oyun ekranı
+```
+┌──────────────────────────────┐
+│ ←   #142 Duvarlar      ⓘ     │
+│                              │
+│  SKOR 1.240     HAMLE 38/60  │
+│  Sıradaki: [2]               │
+│                              │
+│  ┌──┬──┬──┬──┐               │
+│  │ 2│  │ 8│  │               │
+│  ├──┼──┼──┼──┤               │
+│  │  │██│ 4│16│               │
+│  ├──┼──┼──┼──┤               │
+│  │ 4│ 2│██│  │               │
+│  ├──┼──┼──┼──┤               │
+│  │32│ 8│ 4│ 2│               │
+│  └──┴──┴──┴──┘               │
+│                              │
+│  (kombo / taş kırma          │
+│   bildirimi burada belirir)  │
+└──────────────────────────────┘
+```
+- Tahta ekranın alt yarısında durur ve tek elle başparmakla oynanabilir.
+- `ⓘ`, günün kuralını kısaca anlatan bir sayfa açar.
+- Hamle sayacı son 10 hamlede renk değiştirir.
+
+### Sonuç ekranı
+```
+┌──────────────────────────────┐
+│        2.340 puan            │
+│   Oyuncuların %88'inden iyi  │
+│   En büyük: 256 · Taş: 0     │
+│                              │
+│   🟦🟩🟨🟧                    │
+│                              │
+│  [ Paylaş ]  [ Meydan oku ]  │
+│  [ Sıralamayı gör ]          │
+│  Tekrar izle: gün bitince    │
+└──────────────────────────────┘
+```
+
+## 3. Kontroller
+- **Kaydırma jesti:** Minimum mesafe 24 dp. Yön, baskın eksene göre belirlenir. Çapraz ve kararsız jestler yok sayılır.
+- **Girdi tamponu:** Animasyon sırasında gelen **bir** hamle sıraya alınır, fazlası yok sayılır. Hızlı oyuncular beklemez, yanlışlıkla çift hamle de olmaz.
+- **Geçersiz hamle:** Tahta 80 ms hafifçe sallanır, titreşim olmaz, bütçe düşmez.
+- Geri alma (undo) **yalnızca pratik modunda** var.
+
+## 4. Geri bildirim ve titreşim (haptics)
+| Olay | Görsel | Titreşim |
+|---|---|---|
+| Geçerli hamle | Kayma 100 ms | Hafif (light) |
+| Birleşme | "Pop" büyüme 120 ms | Orta (medium) |
+| Kombo (k ≥ 2) | "×1,5" gibi kısa yazı | Orta, çift vuruş |
+| 256 ve üzeri kare | Parıltı | Güçlü (heavy) |
+| Taş kırma | Çatlama parçacıkları | Orta |
+| Oyun sonu | Tahta kararır, skor sayarak yükselir | Başarı deseni |
+
+Ayarlarda titreşim ve ses ayrı ayrı kapatılabilir.
+
+## 5. Tutorial (ilk açılış)
+Metin okutmak yerine oynatarak öğretir. 3 adım, 3×3 mini tahtada:
+1. "Kaydır": tek bir 2'yi sağa kaydır.
+2. "Birleştir": iki 2'yi birleştir, 4 olsun.
+3. "Hamlelerin sınırlı": 5 hamlelik mini bir görevle bütçe ve kombo kavramı.
+
+Ardından tek ekranlık bir açıklama gelir: "Her gün herkese aynı bulmaca. Tek resmî deneme." Sonra oyuncu doğrudan günün bulmacasına gider. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
+
+## 6. Erişilebilirlik
+- **Renk körlüğü:** Kareler yalnızca renkle ayırt edilmez. Sayı her zaman görünür, ayrıca her değer seviyesinin kendine ait bir köşe deseni vardır. Palet deuteranopia ve protanopia için test edilir.
+- **Metin boyutu:** Sistem yazı ölçeğine uyulur, tahta sayıları otomatik küçülür.
+- **Hareket azaltma:** Sistem ayarı açıksa parçacıklar ve sallanma kapatılır, kayma animasyonu kısalır.
+- **Ekran okuyucu (TalkBack):** Tahta satır satır okunabilir. Hamleler erişilebilirlik eylemleriyle yapılabilir (v1.1).
+- **Dokunma hedefleri** en az 48 dp.
+
+## 7. Yerelleştirme
+- İlk günden **Türkçe ve İngilizce**. Sayı biçimi yerele göre ("2.340" / "2,340").
+- Bütün metinler ARB dosyalarında tutulur (Flutter `intl`). Kodda sabit metin olmaz.
