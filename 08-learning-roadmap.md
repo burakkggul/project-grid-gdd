@@ -2,7 +2,7 @@
 
 Programlama biliyorsun ama mobil geliştirmede yenisin. Bu yüzden öğrenme, ayrı bir kurs olarak değil **her kilometre taşının gerektirdiği kadar** ilerler. Her konunun yanında "bunu bitirince şunu yapabiliyor olmalısın" hedefi var.
 
-Ana kaynaklar: [dart.dev](https://dart.dev), [docs.flutter.dev](https://docs.flutter.dev), [Flutter codelab'leri](https://docs.flutter.dev/codelabs), [Firebase for Flutter](https://firebase.google.com/docs/flutter), [Play Console Yardım](https://support.google.com/googleplay/android-developer).
+Ana kaynaklar: [dart.dev](https://dart.dev), [docs.flutter.dev](https://docs.flutter.dev), [Flutter codelab'leri](https://docs.flutter.dev/codelabs), [Spring Boot](https://spring.io/projects/spring-boot), [Play Console Yardım](https://support.google.com/googleplay/android-developer).
 
 ## M0 — Kurulum ve Dart (1. hafta)
 | Konu | Hedef |
@@ -25,12 +25,14 @@ Ana kaynaklar: [dart.dev](https://dart.dev), [docs.flutter.dev](https://docs.flu
 ## M2 — Backend ve online (4–5. hafta)
 | Konu | Hedef |
 |---|---|
-| Firebase projesi, `flutterfire configure` | Uygulamayı Firebase'e bağlamak |
-| Firebase Auth (anonim) | Oyuncu kimliği |
-| Firestore: koleksiyonlar, sorgular, indeksler, **güvenlik kuralları** | Sıralama okuma, istemcinin skor yazmasını engellemek |
-| Dart ile HTTP servisi (`shelf` veya `dart_frog`), Docker, Cloud Run | `/daily`, `/start`, `/submit` servisini yayına almak |
-| Cloud Scheduler | Gece bulmaca üretimi |
+| Flutter'da HTTP istemcisi (`dio`), JSON modelleri, JWT'yi güvenli saklama ve yenileme | Uygulamanın Spring API'siyle konuşması |
+| `dart compile exe`, Docker çok aşamalı build, Java'dan `ProcessBuilder` ile çağırma | Dart motorunun sunucuda doğrulama ve bulmaca üretimi yapması |
+| Google ile giriş: Android Credential Manager (istemci) + ID token doğrulama (Spring) | Anonim hesabı Google hesabına bağlamak |
+| Play Integrity API: istemcide token almak, sunucuda doğrulamak | Değiştirilmiş istemcileri ayırt etmek |
+| Docker Compose, Caddy, PostgreSQL yedekleme, Redis sorted set | staging ve prod ortamlarını kendi sunucunda ayağa kaldırmak, hızlı sıralama |
 | Hata ve yeniden deneme stratejileri | Çevrimdışıyken gönderimi sıraya almak |
+
+Spring tarafını zaten bildiğin için bu aşamada yeni olan şeyler: mobil istemcinin sunucuyla konuşması, Google'ın mobil kimlik/güvenlik servisleri ve Dart programını Java'dan çağırmak.
 
 ## M3 — Platform entegrasyonları (6. hafta)
 | Konu | Hedef |
@@ -38,7 +40,8 @@ Ana kaynaklar: [dart.dev](https://dart.dev), [docs.flutter.dev](https://docs.flu
 | Android App Links, `assetlinks.json`, Flutter deep link yönlendirme (`go_router`) | Meydan okuma linkinin uygulamayı açması |
 | Play Install Referrer | Yükleme sonrası meydan okumayı açmak |
 | Yerelleştirme (ARB, `intl`) | TR/EN |
-| Firebase Analytics + Crashlytics | Event ve çökme takibi |
+| Matomo'yu mobil uygulamadan kullanmak (`matomo_tracker`), `sentry_flutter` → GlitchTip | Event ve çökme takibi, kendi sunucularında |
+| Platform kanalı (Kotlin): `VibrationEffect.Composition` | Zengin haptik desenleri ([04 §3](04-art-audio.md#3-titreşim-haptik-tasarımı)) |
 | Android'e özel: `AndroidManifest.xml`, izinler, adaptive icon, splash | Uygulamanın "gerçek" görünmesi |
 
 ## M4–M5 — Yayın (7–9. hafta)

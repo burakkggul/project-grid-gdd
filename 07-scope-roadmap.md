@@ -9,7 +9,7 @@ Her özellik ilgili GDD bölümüne bağlıdır. Bu listede olmayan hiçbir şey
 | 2 | 7 günün kuralı (duvar, çarpan, taş, joker, 5×5, karışık) | [01 §8](01-core-rules.md#8-günün-kuralları-haftalık-takvim-utc-günü) |
 | 3 | Günlük bulmaca, tek resmî deneme, devam etme | [02 §1](02-daily-and-competition.md#1-günlük-döngü) |
 | 4 | Bulmaca üretici + zorluk botu | [02 §2](02-daily-and-competition.md#2-bulmaca-üretimi) |
-| 5 | Sunucuda hamle doğrulaması | [02 §9](02-daily-and-competition.md#9-hile-önleme), [05 §4](05-tech-overview.md#4-backend) |
+| 5 | Sunucuda hamle doğrulaması | [02 §9](02-daily-and-competition.md#9-hile-önleme), [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
 | 6 | Global, ülke ve arkadaş sıralaması + yüzdelik dilim | [02 §3](02-daily-and-competition.md#3-sıralamalar) |
 | 7 | Meydan okuma linki (App Links + Install Referrer) | [02 §4](02-daily-and-competition.md#4-meydan-okuma-challenge-linki), [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki) |
 | 8 | Seri + seri dondurucu | [02 §6](02-daily-and-competition.md#6-seri-streak) |
@@ -20,8 +20,11 @@ Her özellik ilgili GDD bölümüne bağlıdır. Bu listede olmayan hiçbir şey
 | 13 | Animasyon, titreşim, ses efektleri | [03 §4](03-ux-ui.md#4-geri-bildirim-ve-titreşim-haptics), [04](04-art-audio.md) |
 | 14 | Açık/koyu tema, renk körlüğü dostu palet | [04 §1](04-art-audio.md#1-görsel-yön), [03 §6](03-ux-ui.md#6-erişilebilirlik) |
 | 15 | TR + EN yerelleştirme | [03 §7](03-ux-ui.md#7-yerelleştirme) |
-| 16 | Anonim hesap + Google bağlama | [05 §4](05-tech-overview.md#4-backend) |
-| 17 | Analitik eventleri + Crashlytics | [06 §5](06-monetization-analytics.md#5-analitik) |
+| 16 | Anonim hesap + Google bağlama (kendi JWT'lerimiz) | [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
+| 17 | Analitik (kendi Matomo'muz) + çökme raporu (kendi GlitchTip'imiz) | [06 §5](06-monetization-analytics.md#5-analitik) |
+| 18 | Hesap ve veri silme (uygulama içi + web), gizlilik politikası | [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr) |
+| 19 | Java + Spring Boot backend, PostgreSQL + Redis, staging + prod ortamı kendi sunucumuzda | [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
+| 20 | `engine` programı (Dart motoru, Spring konteynerinin içinde): verify + generate | [05 §1](05-tech-overview.md#1-mimari) |
 
 ## 2. Kapsam dışı (MVP'de yok)
 - Haftalık lig, tekrar izleme, arşiv → **v1.1**
@@ -40,8 +43,8 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 |---|---|---|---|
 | **M0** | Kurulum + `core` | 1. hafta | Flutter/Android Studio kurulu. `core` paketi testleriyle hazır, CLI'dan oynanabiliyor. Referans vektörler geçiyor. |
 | **M1** | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. |
-| **M2** | Günlük mod + online | 4–5. hafta | Firebase, doğrulama servisi, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
-| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki, tutorial, TR/EN, analitik, Crashlytics, ses |
+| **M2** | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
+| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki, tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses |
 | **M4** | Kapalı test | 7–8. hafta | Play Console hesabı, imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
 | **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
 | v1.1 | Lig, tekrar, arşiv, kozmetik | +4–6 hafta | KPI'lara göre önceliklendirilir |
@@ -51,7 +54,9 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 ### Kritik yol notları
 - **Kapalı test şartı:** Yeni kişisel Play geliştirici hesaplarında production'a çıkmadan önce kapalı testte en az 12 testçinin 14 gün boyunca katılmış olması gerekiyor (güncel şart, başvuru sırasında tekrar kontrol edilecek). Testçi listesini **M1'de** toplamaya başla. Bu testçiler aynı zamanda ilk sıralama topluluğu olacak.
 - **Alan adı** M2'den önce alınmalı (App Links ve meydan okuma sayfası için).
-- **Gizlilik politikası** sayfası ve Play "Veri güvenliği" formu M4'te zorunlu.
+- **Gizlilik politikası** sayfası, **hesap silme** (uygulama içi + web) ve Play "Veri güvenliği" formu M4'te zorunlu.
+- **Sunucu:** staging ortamı M2'nin başında hazır olmalı. Kapalı test (M4) staging'e değil prod'a bağlanır.
+- **Sunucu konumu** (Almanya / Türkiye) M2'den önce kararlaştırılmalı. Almanya seçilirse KVKK standart sözleşmesi ve Kurum'a bildirim M4'ten önce tamamlanmalı ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)).
 
 ## 4. Riskler
 | Risk | Olasılık | Etki | Azaltma |
@@ -61,3 +66,5 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 | Flutter öğrenme eğrisi takvimi kaydırır | Orta | Orta | M0–M1'e tampon. Kapsam kesilir, takvim uzatılmaz. |
 | Hile/çözücü botlar | Orta | Orta | [02 §9](02-daily-and-competition.md#9-hile-önleme) |
 | Mekanik kolayca kopyalanır | Yüksek | Düşük | Asıl değer topluluk ve seride; mekanik değil |
+| `engine` programı ile Spring arasında sürüm veya mimari uyumsuzluğu | Düşük | Orta | Program Docker build içinde Spring imajıyla birlikte derlenir; `rulesetVersion` kontrolü; çağrılara süre sınırı ([05 §1](05-tech-overview.md#1-mimari)) |
+| Kendi sunucumuzun bakımı (kesinti, güvenlik, veri kaybı) | Orta | Yüksek | Docker Compose, otomatik TLS, günlük şifreli ve sunucu dışı yedek, izleme ([05 §4.3](05-tech-overview.md#43-altyapı-kendi-sunucumuz)) |

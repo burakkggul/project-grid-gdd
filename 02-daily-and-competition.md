@@ -9,7 +9,7 @@
 
 ## 2. Bulmaca üretimi
 1. Sunucu her gün için rastgele bir `seed` ve günün kuralına göre bulmaca tanımını üretir (bkz. [01 §1](01-core-rules.md#1-bulmaca-tanımı)).
-2. **Zorluk doğrulama botu** (aynı `core` motorunu kullanan açgözlü + sınırlı derinlikte arama yapan bir bot) bulmacayı 50 kez farklı stratejilerle oynar.
+2. **Zorluk doğrulama botu** (`core` motorunu kullanan, açgözlü + sınırlı derinlikte arama yapan bir bot) bulmacayı 50 kez farklı stratejilerle oynar.
 3. Bot skorlarının medyanı o günün kuralı için belirlenen hedef aralıktaysa (`v0`: kurala özgü tarihsel medyanın ±%25'i) bulmaca kabul edilir. Değilse yeni seed denenir. Böylece aşırı kolay ya da tıkanan tahtalar elenir.
 4. Bulmacalar 14 gün önceden üretilir ve **gizli tutulur**. Seed istemciye yalnızca o gün başladığında verilir.
 
@@ -70,8 +70,8 @@ En büyük: 256 · İlk %12
 | Sahte skor göndermek | İstemci skor göndermez, **hamle dizisi** gönderir. Sunucu oyunu aynı motorla yeniden oynatır ve skoru kendisi hesaplar. |
 | Bulmacayı önceden bilmek | Seed gizli tutulur, yalnızca o gün verilir. |
 | Tekrar tekrar deneyip en iyisini göndermek | Tek resmî deneme. Deneme, seed istendiği anda sunucuda "başladı" olarak kaydedilir. |
-| Birden fazla hesap açmak | Engellemek zor. Hesap başına cihaz bağı ve Firebase App Check ile zorlaştırılır. Ayrıca yeni hesaplar ilk 3 gün global ilk 100'de gösterilmez. |
+| Birden fazla hesap açmak | Engellemek zor. Hesap başına cihaz bağı ve Play Integrity API ile zorlaştırılır. Ayrıca yeni hesaplar ilk 3 gün global ilk 100'de gösterilmez. |
 | Çözücü (solver) bot kullanmak | Tamamen engellenemez. Oyun süresi ve hamle başına süre kaydedilir, istatistiksel olarak aykırı olanlar işaretlenir. İlk 100'deki tekrarlar elle incelenebilir. |
-| API'yi kötüye kullanmak | Kimlik doğrulaması zorunlu, oran sınırlama, App Check. |
+| API'yi kötüye kullanmak | Kimlik doğrulaması zorunlu, oran sınırlama, Play Integrity API. |
 
 Prensip: **Hiçbir hile önlemi dürüst oyuncuyu yavaşlatmaz.** Şüpheli skorlar silinmez, "doğrulanmadı" işaretiyle sıralamadan gizlenir.

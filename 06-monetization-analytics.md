@@ -43,7 +43,11 @@ Reklam SDK'sı: Google AdMob (`google_mobile_ads`). AB ve Türkiye için kullan�
 | `streak_extend` / `streak_freeze_used` / `streak_lost` | uzunluk |
 | `account_link_google` | — |
 
-Kişisel veri event parametresi olarak gönderilmez. Analitik onayı ayarlardan kapatılabilir.
+**Veriler nereye gidiyor** (üçüncü taraf analitik servisi kullanılmaz):
+- **Matomo** (kendi sunucumuz, [05 §3](05-tech-overview.md#3-istemci-flutter)): yukarıdaki eventler, ekran görüntülemeleri ve tıklama davranışları (paylaş, meydan okuma, tutorial adımları).
+- **Oyun veritabanı** (PostgreSQL): geri dönüş oranları (D1/D7/D30), günlük tamamlama, seri ve meydan okuma dönüşümü gibi asıl KPI'lar doğrudan oyun verisinden SQL ile hesaplanır. Kendi sunucuya kurulan Matomo'da kohort ve huni raporları ücretli eklenti olduğu için asıl metrikler Matomo'ya bağımlı olmaz.
+
+Kişisel veri event parametresi olarak gönderilmez, Matomo'da IP anonimleştirme açıktır. Analitik onayı ayarlardan kapatılabilir.
 
 ### KPI'lar ve başlangıç hedefleri
 Hedefler başlangıç tahminidir (`v0`). Kapalı testten sonra gözden geçirilecek.

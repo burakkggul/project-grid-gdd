@@ -89,16 +89,13 @@ Bugünün bulmacası oynandıysa büyük kartta "OYNA" yerine skor, yüzdelik ve
 - Geri alma (undo) **yalnızca pratik modunda** var.
 
 ## 4. Geri bildirim ve titreşim (haptics)
-| Olay | Görsel | Titreşim |
-|---|---|---|
-| Geçerli hamle | Kayma 100 ms | Hafif (light) |
-| Birleşme | "Pop" büyüme 120 ms | Orta (medium) |
-| Kombo (k ≥ 2) | "×1,5" gibi kısa yazı | Orta, çift vuruş |
-| 256 ve üzeri kare | Parıltı | Güçlü (heavy) |
-| Taş kırma | Çatlama parçacıkları | Orta |
-| Oyun sonu | Tahta kararır, skor sayarak yükselir | Başarı deseni |
+Bütün geri bildirim (görsel efekt, ses, titreşim) tek bir yerde tasarlanır: [04 §2 Görsel efektler](04-art-audio.md#2-görsel-efektler-juice) ve [04 §3 Titreşim tasarımı](04-art-audio.md#3-titreşim-haptik-tasarımı).
 
-Ayarlarda titreşim ve ses ayrı ayrı kapatılabilir.
+Ayarlar ekranında bulunanlar:
+- Ses: açık / kapalı
+- Titreşim: Kapalı / Hafif / Normal / Güçlü
+- Hamle tıkı: açık / kapalı (her geçerli hamledeki hafif titreşim)
+- Hareketi azalt: açık / kapalı (varsayılanı sistem ayarından gelir)
 
 ## 5. Tutorial (ilk açılış)
 Metin okutmak yerine oynatarak öğretir. 3 adım, 3×3 mini tahtada:

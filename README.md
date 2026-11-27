@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sürüm | v0.1, ilk taslak |
+| Sürüm | v0.3: tek motor (Dart), Java + Spring, PostgreSQL + Redis, GlitchTip, Matomo |
 | Tarih | 2026-11-27 |
 | Platform | Android (Flutter), sonra iOS |
 | Durum | Taslak. Her bölüm gözden geçirilip onaylanacak. |
@@ -35,3 +35,12 @@ Bu dokümanda **v0** ile işaretlenen sayılar başlangıç önerisidir. Kesin d
 | 2026-11-27 | İleride **roguelite + ghost PvP** (B seçeneği) moduna büyüme hedefi | Tekrar izleme altyapısı (hamle listesi) ghost PvP'nin temeli olur. Bu pahalı iş, oyuncu kitlesi kanıtlandıktan sonra yapılır. |
 | 2026-11-27 | GDD, koddan **ayrı bir depoda** (`project-2048ish-gdd`) Markdown olarak tutulacak | Tasarım dokümanı kod geçmişinden bağımsız versiyonlanır ve ayrıca paylaşılabilir. Kod `project-2048ish` deposunda. |
 | 2026-11-27 | Ürün "2048" adını ve görünümünü kullanmayacak | Mekanik türün ortak malı ama isim ve görünüm değil. Mağazada yüzlerce klondan ayrışmak için de gerekli. |
+| 2026-11-27 | Backend **Java + Spring Boot**, **kendi sunucularımızda** çalışacak; Firebase kullanılmayacak | Geliştirici Spring'e aşina ve kendi sunucuları var. Veri ve maliyet kontrolü bizde, üçüncü taraf bulut bağımlılığı yok. |
+| 2026-11-27 | Kullanıcı verisi, hata kayıtları ve analitik **kendi sunucularımızda** tutulacak | Veri sorumlusu biziz; KVKK/GDPR yükümlülükleri ve hesap silme [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)'te. |
+| 2026-11-27 | **MVP'de gelir modeli yok** | Önce oyuncuların geri gelip gelmediği ölçülecek. Gelir v1.1'de, KPI'lar hedefe yakınsa. |
+| 2026-11-27 | Görsel efekt ve **haptik** oyun hissinin ana parçası olarak ayrıntılı tasarlandı | Bu türde tatmin büyük ölçüde efekt ve titreşimden gelir. Ayrıntılar [04 §2–3](04-art-audio.md#2-görsel-efektler-juice)'te. |
+| 2026-11-27 | Joker karesi çok renkli geçişe çevrildi | Vurgu rengindeki ilk hali 4096/8192 kareleriyle karışıyordu. |
+| 2026-11-27 | Oyun kuralları **tek motor**: yalnızca Dart `core`. Sunucu, derlenmiş `engine` programını Spring konteynerinin içinden `ProcessBuilder` ile çağırır. | Dart JVM için derlenemiyor. Ayrı bir servis ya da Java'da ikinci bir motor yerine en sade çözüm: kurallar tek yerde, kayma riski yok, Spring yalnızca veri + API. |
+| 2026-11-27 | Çökme raporları için kendi sunucumuzda **GlitchTip** | Açık kaynak, Sentry uyumlu, veri bizde. |
+| 2026-11-27 | Analitik için kendi sunucumuzda **Matomo**; asıl KPI'lar oyun veritabanından SQL ile | Geliştirici başka sitelerinde de Matomo kullanıyor. Kohort/huni raporları ücretli eklenti olduğu için asıl metrikler Matomo'ya bağımlı değil. |
+| 2026-11-27 | **PostgreSQL + Redis**: PostgreSQL tek doğru kaynak, Redis türetilmiş veri (sıralama, oran sınırlama, önbellek) | Hızlı sıralama sorguları. Redis kaybolursa PostgreSQL'den yeniden kurulur. |

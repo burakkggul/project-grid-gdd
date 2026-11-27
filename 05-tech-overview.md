@@ -2,25 +2,57 @@
 
 Bu bölüm GDD seviyesindedir: yönü belirler. Ayrıntılar prototipten sonra yazılacak teknik tasarım dokümanında (TDD) olacak.
 
+**Temel kararlar:**
+- Backend **Java + Spring Boot** ile yazılır ve **kendi sunucularımızda** çalışır. Spring'in görevi **veri ve API**'dir; içinde oyun mantığı yoktur.
+- Oyun kuralları **yalnızca bir kez, Dart ile** yazılır. Telefon ve sunucu aynı kodu kullanır.
+- Kullanıcı verisi, hata kayıtları ve analitik üçüncü taraf bir buluta değil, **kendi sunucularımıza** gider (PostgreSQL, GlitchTip, Matomo).
+
 ## 1. Mimari
 
 ```
 ┌──────────────── Flutter uygulaması (Android, sonra iOS) ────────────────┐
-│  UI (widget'lar, animasyon)  ◄──►  Durum (Riverpod)  ◄──►  core (Dart)  │
-│                                        │                                │
-│                             Yerel depo (devam eden oyun, ayarlar)       │
-└────────────────────────────────────────┼────────────────────────────────┘
-                                         │ HTTPS + Firebase SDK
-          ┌──────────────────────────────┼───────────────────────────┐
-          ▼                              ▼                           ▼
-   Firebase Auth                 Doğrulama servisi             Firestore
-   (anonim → Google)             (Dart, Cloud Run)             (sıralama, profil,
-                                 core'u kullanır               meydan okuma)
-                                         ▲
-                       Bulmaca üretici (zamanlanmış iş, Dart, core + bot)
+│  UI (widget'lar, animasyon, haptik)  ◄──►  Durum (Riverpod)  ◄──► core  │
+│                                                              (Dart)     │
+│                          Yerel depo (devam eden oyun, ayarlar, token)   │
+└───────────┬──────────────────────────┬─────────────────────┬────────────┘
+            │ HTTPS (JSON, JWT)        │ çökme raporları     │ analitik
+┌───────────▼──────────────────────┐   ▼                     ▼
+│ Ters vekil (Caddy): TLS,         │  GlitchTip            Matomo
+│ IP bazlı oran sınırlama          │  (kendi sunucumuz)    (kendi sunucumuz)
+└───────────┬──────────────────────┘
+┌───────────▼──────────────────────────────────────────┐
+│ Spring Boot konteyneri (Java)                        │
+│  · Kimlik (anonim + Google), JWT                     │
+│  · Günlük bulmaca API'si, sıralama, meydan okuma     │
+│  · Zamanlanmış işler (@Scheduled)                    │
+│  · Web: /c/<id>, assetlinks, gizlilik, hesap silme   │
+│                                                      │
+│  ┌─────────────────────────────┐                     │
+│  │ engine (Dart, derlenmiş tek │ ◄── ProcessBuilder   │
+│  │ dosya): verify / generate   │     ile çağrılır     │
+│  └─────────────────────────────┘                     │
+└───────────┬───────────────────────────┬──────────────┘
+      PostgreSQL                     Redis
+   (tek doğru kaynak)      (sıralama, oran sınırlama, önbellek)
 ```
 
-**Temel fikir:** Oyun kuralları saf Dart ile yazılmış tek bir `core` paketinde yaşar. Uygulama, doğrulama servisi ve bulmaca üretici **aynı paketi** kullanır. Kurallar bir kez yazılır, determinizm garanti olur ve tek dil öğrenilir.
+### Tek motor: Dart kodu sunucuda nasıl çalışıyor?
+Sunucunun skoru kendisi doğrulaması gerekiyor. Telefon skor değil hamle listesi gönderiyor, sunucu oyunu tekrar oynatıyor ([02 §9](02-daily-and-competition.md#9-hile-önleme)). Bunun için sunucunun da oyun kurallarını bilmesi lazım.
+
+Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sınıf gibi çağrılamıyor. Çözüm:
+1. `core` paketini kullanan küçük bir komut satırı programı (`engine`) yazılır.
+2. Bu program `dart compile exe` ile **tek bir çalıştırılabilir dosyaya** derlenir. Derleme Docker çok aşamalı build içinde yapılır, dosya Spring imajına kopyalanır.
+3. Spring bu dosyayı `ProcessBuilder` ile çalıştırır. Girdiyi stdin'den JSON olarak verir, sonucu stdout'tan JSON olarak okur:
+   - `engine verify`: bulmaca tanımı + hamle dizisi → skor, en büyük kare, kullanılan hamle, geçerli mi
+   - `engine generate`: tarih + gün kuralı → zorluk botuyla doğrulanmış bulmaca tanımı
+4. Ayrı bir servis, port ya da ağ bağlantısı yoktur. Programın açılması birkaç on milisaniye sürer. Günde oyuncu başına tek gönderim olduğu için bu yeterlidir.
+
+**Sonuç:** Kurallar tek yerde, telefon ve sunucu birebir aynı kodu çalıştırıyor, kurallar arasında kayma riski yok.
+
+**Dikkat edilecekler:**
+- Program sunucunun işletim sistemi ve işlemci mimarisi için derlenmeli (ör. linux-x64). Docker build bunu otomatik halleder.
+- Spring çağrıya süre sınırı koyar (ör. 2 sn). Aynı anda çalışan program sayısı sınırlanır (ör. 4).
+- Program da her bulmacanın `rulesetVersion` değerini kontrol eder. Desteklemediği bir sürüm gelirse açık bir hatayla döner.
 
 ## 2. Depo yapısı
 İki ayrı depo var:
@@ -28,81 +60,111 @@ Bu bölüm GDD seviyesindedir: yönü belirler. Ayrıntılar prototipten sonra y
 - **`project-2048ish`**: kod, monorepo olarak:
 
 ```
-/packages/core      # saf Dart: rng, tahta, hamle, skor, kurallar, tekrar
+/packages/core      # Dart: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor)
 /app                # Flutter uygulaması
-/server             # Dart HTTP servisi: /daily, /start, /submit (Cloud Run)
-/tools              # CLI: bulmaca üretici, zorluk botu, tekrar oynatıcı
+/engine             # Dart CLI: verify / generate (sunucuda), play (terminalde oyna)
+/server             # Java + Spring Boot (Gradle)
+/deploy             # docker-compose, Caddy ayarı, yedekleme betikleri
 ```
 
-- `core` Flutter'a bağımlı **değildir**, yalnızca saf Dart'tır. Bu sayede sunucuda ve CLI'da da çalışır.
-- `core` için hedef: %100'e yakın birim test kapsamı ve [01 §7.5](01-core-rules.md#75-referans-test-vektörleri)'teki referans vektörler.
+- `core` Flutter'a bağımlı **değildir**, yalnızca saf Dart'tır.
+- Hedef: `core` için %100'e yakın test kapsamı ve [01 §7.5](01-core-rules.md#75-referans-test-vektörleri)'teki referans vektörler.
 
 ## 3. İstemci (Flutter)
 | Konu | Seçim (öneri) | Not |
 |---|---|---|
 | Durum yönetimi | **Riverpod** | Bloc alternatif; bkz. açık sorular |
-| Animasyon | Flutter'ın yerleşik animasyonları (`AnimationController`, implicit animasyonlar) | Flame büyük ihtimalle gerekmez |
-| Yerel depolama | `shared_preferences` + JSON | Devam eden oyun = bulmaca tanımı + hamle dizisi |
+| Animasyon | Flutter'ın yerleşik animasyonları (`AnimationController`, implicit animasyonlar) + hafif parçacık sistemi | Flame büyük ihtimalle gerekmez |
+| Haptik | `HapticFeedback` + Android'de zengin titreşim için platform kanalı | Bkz. [04 §3](04-art-audio.md#3-titreşim-haptik-tasarımı) |
+| HTTP | `dio` + JWT yenileme | |
+| Yerel depolama | `shared_preferences` + JSON; token'lar için `flutter_secure_storage` | Devam eden oyun = bulmaca tanımı + hamle dizisi |
 | Yerelleştirme | `flutter_localizations` + ARB | TR + EN |
-| Titreşim | `HapticFeedback` (Flutter servisi) | |
 | Paylaşım | `share_plus` | |
-| Analitik / çökme | Firebase Analytics + Crashlytics | |
+| Google ile giriş | Android Credential Manager (Flutter eklentisiyle) | Sunucu ID token'ı doğrular |
+| Çökme raporu | `sentry_flutter` → **kendi GlitchTip** sunucumuz | GlitchTip Sentry uyumlu. Kişisel veri gönderilmez. |
+| Analitik | **Matomo** (ör. `matomo_tracker` paketi) → kendi Matomo sunucumuz | Bkz. [06 §5](06-monetization-analytics.md#5-analitik) |
 
-## 4. Backend
-**Öneri: Firebase + kendi Dart servisimiz (Cloud Run).**
+## 4. Backend (Java + Spring Boot, kendi sunucumuz)
 
+### 4.1 Bileşenler
 | Bileşen | Görev |
 |---|---|
-| Firebase Auth | İlk açılışta anonim hesap. Cihaz değişiminde ilerleme kaybolmasın diye istenirse Google hesabına bağlama. |
-| Firestore | Profil, günlük skorlar, sıralama okuma, meydan okumalar. İstemci skor **yazamaz**, yalnızca okur (güvenlik kuralları). |
-| Doğrulama servisi (Cloud Run, Dart) | `GET /daily`: günün bulmaca tanımı. `POST /start`: resmî denemeyi başlatır. `POST /submit`: hamle dizisini tekrar oynatır, skoru Firestore'a yazar. |
-| Zamanlanmış iş (Cloud Scheduler) | Her gece bulmaca üretimi ve doğrulaması; haftalık lig kapanışı (v1.1). |
-| App Check | Yalnızca gerçek uygulamanın API'yi çağırabilmesi için. |
+| **Kimlik** | İlk açılışta **anonim hesap**: uygulama bir kurulum kimliği üretir, sunucu kendi JWT'sini (erişim + yenileme) verir. İsteğe bağlı **Google ile bağlama**: istemci Google ID token'ını gönderir, sunucu Google'ın açık anahtarlarıyla doğrular ve hesaba bağlar. Spring Security (OAuth2 resource server, kendi JWT'lerimiz). |
+| **Günlük bulmaca API'si** | Günün meta bilgisi, resmî denemeyi başlatma, gönderim (bkz. §4.2) |
+| **Doğrulama** | Gönderilen hamle dizisini `engine verify` ile tekrar oynatır (§1). Skoru sunucu hesaplar ve yazar. |
+| **Sıralama** | **PostgreSQL** skorların tek doğru kaynağıdır. **Redis** sıralı kümeleri (sorted set) hızlı sıra, ilk 100 ve "etrafındaki ±10" sorguları için kullanılır. Redis'teki her şey PostgreSQL'den yeniden kurulabilir: Redis çökerse veri kaybolmaz, sadece yeniden doldurulur. Yüzdelik dilim için 5 dakikada bir güncellenen skor dağılımı tutulur. |
+| **Önbellek** | Günün bulmaca meta bilgisi ve sıralama sayfaları Redis'te kısa süreli önbelleklenir |
+| **Zamanlanmış işler** | Spring `@Scheduled`: gece `engine generate` ile 14 gün ilerisinin bulmacalarını üretme ([02 §2](02-daily-and-competition.md#2-bulmaca-üretimi)), skor dağılımı güncelleme, haftalık lig kapanışı (v1.1) |
+| **Uygulama bütünlüğü** | **Play Integrity API:** istemci bütünlük token'ı alır, sunucu Google API'siyle doğrular. Değiştirilmiş APK'ların ve botların işini zorlaştırır. |
+| **Oran sınırlama** | Ters vekilde IP bazlı, uygulamada kullanıcı bazlı (Bucket4j + Redis) |
+| **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi |
 
-**Maliyet:** MVP ölçeğinde (birkaç bin günlük oyuncu) Firebase ve Cloud Run ücretsiz kotaları içinde kalması beklenir. Kotalar ve fiyatlar kurulumda tekrar kontrol edilecek.
+### 4.2 API taslağı (v1)
+| Uç nokta | Açıklama |
+|---|---|
+| `POST /v1/auth/anonymous` | Kurulum kimliği + bütünlük token'ı → JWT |
+| `POST /v1/auth/google` | Google ID token → mevcut hesaba bağla veya o hesapla giriş yap |
+| `POST /v1/auth/refresh` | Erişim token'ını yenile |
+| `GET /v1/daily/today` | Bulmaca no, gün kuralı, kalan süre. **Seed yok.** |
+| `POST /v1/daily/{date}/start` | Resmî denemeyi başlatır ve kaydeder. Tam bulmaca tanımını **seed dahil** döner. |
+| `POST /v1/daily/{date}/submit` | Hamle dizisi → doğrulanmış skor, yüzdelik dilim, sıra |
+| `GET /v1/leaderboard/{date}?scope=global\|country\|friends` | İlk 100 + oyuncunun etrafındaki ±10 kişi |
+| `POST /v1/challenges`, `GET /v1/challenges/{id}` | Meydan okuma oluştur / getir |
+| `GET /v1/me`, `PATCH /v1/me`, `DELETE /v1/me` | Profil, ad değiştirme, **hesap ve veri silme** |
+| `GET /v1/config` | Minimum desteklenen sürüm, özellik bayrakları |
 
-**Değerlendirilen alternatifler** ([açık sorular](open-questions.md)):
-- Doğrulamayı Cloud Functions'ta yapmak: `core`'u JS'e derlemek gerekir, kırılgan.
-- Supabase (Postgres + Edge Functions): motoru TypeScript'e taşımak gerekir, iki motor iki kat risk demek.
+### 4.3 Altyapı (kendi sunucumuz)
+- **Kurulum:** Docker Compose ile Spring uygulaması (`engine` dosyası imajın içinde), PostgreSQL, Redis ve ters vekil (Caddy, otomatik Let's Encrypt TLS).
+- **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucumuzda, ayrı Compose projeleri olarak.
+- **Yedekleme:** Günlük `pg_dump`, şifrelenmiş ve sunucu dışı bir yere kopyalanır. Geri yükleme ayda bir denenir. Redis yedeklenmez, PostgreSQL'den yeniden kurulur.
+- **İzleme:** Spring Actuator + Prometheus/Grafana veya basit bir uptime kontrolü. Disk ve sertifika süresi uyarıları.
+- **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. Aynı sunucuda ayrı Compose projeleri olarak başlanabilir.
+- **Gizli bilgiler:** JWT imza anahtarı, veritabanı şifresi ve Google servis hesabı ortam değişkeni veya dosya olarak tutulur, depoya **asla** girmez.
 
-## 5. Veri modeli (taslak)
+### 4.4 Veri sorumluluğu (KVKK / GDPR)
+Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki tavsiye değildir; yayından önce bir avukata danışılacak.)
+- **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Google bağlamada yalnızca Google'ın kullanıcı kimliği (`sub`) saklanır. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
+- **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /v1/me` + web sayfası).
+- **Gizlilik politikası** ve Play "Veri güvenliği" formu bu bölüme göre doldurulur.
+- **Sunucu konumu:** Mevcut sunucular **Almanya'da**.
+  - GDPR açısından Almanya sorun değil.
+  - KVKK açısından Türkiye'deki kullanıcıların verisini yurt dışında tutmak **yurt dışına aktarım** sayılır. Haziran 2024'ten beri bu, barındırma şirketiyle KVKK standart sözleşmesi imzalanıp 5 iş günü içinde Kurum'a bildirilerek yapılabiliyor.
+  - Alternatif: prod'u (PostgreSQL + Redis + Spring) Türkiye'de uygun fiyatlı bir sunucuda tutmak. Kişisel veri içermeyen staging, GlitchTip ve Matomo Almanya'da kalabilir.
+  - Karar: [açık sorular](open-questions.md).
+
+## 5. Veri modeli (taslak, PostgreSQL)
 ```
-users/{uid}
-  displayName, country, createdAt, linkedGoogle: bool
-  streak, bestStreak, freezes, tier (v1.1)
-
-dailies/{yyyy-mm-dd}
-  puzzleNo, rule, size, moveBudget, walls, stones, rulesetVersion
-  // seed Firestore'da DEĞİL, yalnızca sunucuda tutulur
-
-dailies/{yyyy-mm-dd}/scores/{uid}
-  score, maxTile, movesUsed, moves: "LLURD…", stonesBroken
-  startedAt, submittedAt, durationMs, verified: bool, flagged: bool
-
-challenges/{id}
-  creatorUid, puzzleRef (günlük tarih | pratik seed+tanım)
-  score, moves, createdAt
-
-users/{uid}/friends/{friendUid}
-  since, h2hWins, h2hLosses
+users            (id, display_name, country, created_at, streak, best_streak,
+                  freezes, tier, deleted_at)
+auth_identities  (user_id, provider[install|google], subject, created_at)
+refresh_tokens   (id, user_id, hash, expires_at, revoked_at)
+dailies          (date PK, puzzle_no, rule, size, move_budget, walls, stones,
+                  ruleset_version, seed /* gizli, API'den yalnızca start ile */)
+attempts         (user_id, date, started_at, submitted_at, duration_ms,
+                  moves, score, max_tile, moves_used, stones_broken,
+                  verified, flagged)       -- PK (user_id, date)
+score_histograms (date, bucket, count, updated_at)
+challenges       (id, creator_id, puzzle_ref, score, moves, created_at)
+friendships      (user_id, friend_id, since, h2h_wins, h2h_losses)
 ```
 
-Sıralama sorguları `score DESC` indeksiyle yapılır. Yüzdelik dilim hesabı için gün içinde her 5 dakikada bir güncellenen bir skor dağılımı (histogram) dokümanı tutulur.
+Redis anahtarları (türetilmiş, yeniden kurulabilir): `lb:{date}:global`, `lb:{date}:country:{cc}` (sorted set), `daily:{date}:meta`, oran sınırlama kovaları.
 
 ## 6. Deep link ve meydan okuma linki
 - Firebase Dynamic Links Ağustos 2025'te kapatıldı, **kullanılmayacak**.
-- Kendi alan adımız + **Android App Links** (`/.well-known/assetlinks.json`). iOS'a geçince **Universal Links** eklenecek.
-- **Uygulama yüklü değilse:** Web'deki `/c/<id>` sayfası, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkine yönlendirir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
-- Web sayfası aynı zamanda paylaşım önizlemesi (Open Graph) için skor kartını gösterir.
+- Kendi alan adımız + **Android App Links** (`/.well-known/assetlinks.json`, Spring'den servis edilir). iOS'a geçince **Universal Links** eklenecek.
+- **Uygulama yüklü değilse:** `/c/<id>` sayfası, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkine yönlendirir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
+- Aynı sayfa paylaşım önizlemesi (Open Graph) için skor kartını da gösterir.
 
 ## 7. Çevrimdışı davranış
 | Durum | Davranış |
 |---|---|
 | Pratik modu | Tamamen çevrimdışı |
-| Günlük bulmaca, başlamadan önce | İnternet gerekir (seed) |
+| Günlük bulmaca, başlamadan önce | İnternet gerekir (`start` seed'i verir) |
 | Günlük bulmaca, başladıktan sonra | Çevrimdışı oynanır. Gönderim sıraya alınır, bağlantı gelince yeniden denenir. |
 | Sıralama / meydan okuma | İnternet gerekir. Son görülen veri önbellekten gösterilir. |
+| Analitik ve çökme raporları | Yerelde biriktirilir, bağlantı gelince gönderilir |
 
 ## 8. Sürümleme
-- Her bulmaca `rulesetVersion` taşır. Kural değişikliği yeni sürümdür ve eski tekrarlar eski kurallarla oynatılır.
-- Uygulama sunucudan "minimum desteklenen sürüm" bilgisini alır. Eski istemciye "güncelle" ekranı gösterilir.
+- Her bulmaca `rulesetVersion` taşır. Kural değişikliği yeni sürümdür; eski tekrarlar eski kurallarla oynatılır. `core` ve dolayısıyla `engine` bütün desteklenen sürümleri çalıştırabilir.
+- API yolları sürümlüdür (`/v1`). Uygulama `GET /v1/config`'ten minimum desteklenen sürümü alır. Eski istemciye "güncelle" ekranı gösterilir.

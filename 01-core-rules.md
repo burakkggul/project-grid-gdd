@@ -109,7 +109,7 @@ next():
 Geçerli bir hamleden sonra en az bir boş hücre bulunması garantidir: tahta doluyken hamle ancak birleşmeyle geçerli olabilir ve birleşme hücre boşaltır.
 
 ### 7.5 Referans test vektörleri
-`core` paketinde sabit seed'ler için referans vektörler bulunacak: ilk 20 `Q.next()` ve `P.next()` değeri ve örnek hamle listeleri için beklenen tahta + skor. İstemci ve sunucu bu vektörlerin hepsini geçmek zorunda.
+`core` paketinin testlerinde sabit seed'ler için referans vektörler bulunacak: ilk 20 `Q.next()` ve `P.next()` değeri ve örnek hamle listeleri için beklenen tahta + skor. Telefon ve sunucu aynı `core` kodunu çalıştırdığı için ([05 §1](05-tech-overview.md#1-mimari)) bu testler ikisini birden güvenceye alır.
 
 ## 8. Günün kuralları (haftalık takvim, UTC günü)
 
