@@ -4,7 +4,7 @@ Karar verilen soru buradan silinir ve [karar günlüğüne](README.md#karar-gün
 
 | # | Soru | Seçenekler | Öneri | Ne zaman |
 |---|---|---|---|---|
-| 1 | Ürün adı | Mergeday, Doubly, Pairly, Fuse Daily, Katla, … | Play Store'da, alan adında ve marka aramasında müsait olanlar arasından seçilecek | M2'den önce (alan adı için) |
+| 1 | Ürün adı | Mergeday, Doubly, Pairly, Fuse Daily, Katla, … | Play Store'da ve marka aramasında müsait olanlar arasından seçilecek. Ayrı bir alan adı şart değil, `gulbyte.com/<oyun>` kullanılabilir. | M2'den önce |
 | 2 | Hamle bütçesi | 50 / 60 / 70 | 60 (`v0`) | M1 eğlence testi |
 | 3 | Kombo formülü yeterince ödüllendirici mi? | `(k+1)/2` / daha dik | `(k+1)/2` (`v0`) | M1 |
 | 4 | Başlangıç kare olasılıkları | %90 / %10 veya farklı | %90 / %10 (`v0`) | M1 |
@@ -17,4 +17,5 @@ Karar verilen soru buradan silinir ve [karar günlüğüne](README.md#karar-gün
 | 11 | Zorluk botu hedef aralığı | ±%25 / daha dar | ±%25 (`v0`) | M2 |
 | 12 | Google ile giriş zorunlu mu? | Anonim + isteğe bağlı bağlama / zorunlu | Anonim + isteğe bağlı | M2 |
 | 13 | iOS'ta "Apple ile giriş" gerekecek mi? | Google ile giriş sunulursa Apple kuralları gereği büyük ihtimalle evet | v1.2'de kontrol edilecek | v1.2 |
-| 14 | Prod sunucusunun konumu (KVKK) | Almanya (mevcut sunucular; KVKK standart sözleşme + bildirim gerekir) / Türkiye (kiralık, KVKK açısından en sade) | Hedef kitle önce Türkiye olduğu için prod Türkiye'de; staging, GlitchTip ve Matomo Almanya'da. Kesin karar öncesi avukata kısa danışma. Bkz. [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr). | M2'den önce |
+| 14 | Prod sunucusunun konumu (KVKK) | Almanya (mevcut sunucular; KVKK standart sözleşme + bildirim gerekir) / Türkiye (kiralık, KVKK açısından en sade) | Hedef kitle önce Türkiye olduğu için prod Türkiye'de; staging ve GlitchTip Almanya'da. Matomo zaten Türkiye'de (`ua.burakgul.com.tr`). Kesin karar öncesi avukata kısa danışma. Bkz. [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr). | M2'den önce |
+| 15 | Meydan okuma linki ve App Links için alan adı | `gulbyte.com` altında yol (ör. `gulbyte.com/<oyun>/c/<id>`) / oyuna özel alan adı | `gulbyte.com` altında yol: ek alan adı gerekmiyor. `/.well-known/assetlinks.json` sitenin nginx'inde zaten servis edilebiliyor, `/c/` yolu Spring'e yönlendirilir. Bkz. [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki). | M2 |

@@ -97,7 +97,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 | **Zamanlanmış işler** | Spring `@Scheduled`: gece `engine generate` ile 14 gün ilerisinin bulmacalarını üretme ([02 §2](02-daily-and-competition.md#2-bulmaca-üretimi)), skor dağılımı güncelleme, haftalık lig kapanışı (v1.1) |
 | **Uygulama bütünlüğü** | **Play Integrity API:** istemci bütünlük token'ı alır, sunucu Google API'siyle doğrular. Değiştirilmiş APK'ların ve botların işini zorlaştırır. |
 | **Oran sınırlama** | Ters vekilde IP bazlı, uygulamada kullanıcı bazlı (Bucket4j + Redis) |
-| **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi |
+| **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi. Hepsi **gulbyte.com** altında. Statik tanıtım sitesi zaten yayında (nginx, vega, Almanya). Gizlilik sayfaları sitede statik olarak durur (`/<oyun>/privacy`, `/tr/<oyun>/gizlilik`). Dinamik yollar (`/c/`, hesap silme talebi) nginx'ten Spring'e yönlendirilir ([açık soru #15](open-questions.md)). |
 
 ### 4.2 API taslağı (v1)
 | Uç nokta | Açıklama |
@@ -115,7 +115,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 
 ### 4.3 Altyapı (kendi sunucumuz)
 - **Kurulum:** Docker Compose ile Spring uygulaması (`engine` dosyası imajın içinde), PostgreSQL, Redis ve ters vekil (Caddy, otomatik Let's Encrypt TLS).
-- **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucumuzda, ayrı Compose projeleri olarak.
+- **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucularımızda. Matomo zaten kurulu ve **Türkiye'de** (`ua.burakgul.com.tr`). gulbyte.com sitesi site ID 2 olarak, log analytics ile bağlı. Oyun için ayrı bir site ID açılacak.
 - **Yedekleme:** Günlük `pg_dump`, şifrelenmiş ve sunucu dışı bir yere kopyalanır. Geri yükleme ayda bir denenir. Redis yedeklenmez, PostgreSQL'den yeniden kurulur.
 - **İzleme:** Spring Actuator + Prometheus/Grafana veya basit bir uptime kontrolü. Disk ve sertifika süresi uyarıları.
 - **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. Aynı sunucuda ayrı Compose projeleri olarak başlanabilir.
@@ -129,7 +129,8 @@ Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki
 - **Sunucu konumu:** Mevcut sunucular **Almanya'da**.
   - GDPR açısından Almanya sorun değil.
   - KVKK açısından Türkiye'deki kullanıcıların verisini yurt dışında tutmak **yurt dışına aktarım** sayılır. Haziran 2024'ten beri bu, barındırma şirketiyle KVKK standart sözleşmesi imzalanıp 5 iş günü içinde Kurum'a bildirilerek yapılabiliyor.
-  - Alternatif: prod'u (PostgreSQL + Redis + Spring) Türkiye'de uygun fiyatlı bir sunucuda tutmak. Kişisel veri içermeyen staging, GlitchTip ve Matomo Almanya'da kalabilir.
+  - Alternatif: prod'u (PostgreSQL + Redis + Spring) Türkiye'de uygun fiyatlı bir sunucuda tutmak. Kişisel veri içermeyen staging ve GlitchTip Almanya'da kalabilir.
+  - **Matomo Türkiye'de.** Türkiye'deki kullanıcılar için KVKK açısından sade. AB'deki kullanıcıların analitik verisi ise Türkiye'ye aktarılmış olur. Bu yüzden Matomo'ya tam IP ve kullanıcı kimliği gönderilmez, gizlilik politikasında aktarım belirtilir.
   - Karar: [açık sorular](open-questions.md).
 
 ## 5. Veri modeli (taslak, PostgreSQL)
@@ -152,7 +153,7 @@ Redis anahtarları (türetilmiş, yeniden kurulabilir): `lb:{date}:global`, `lb:
 
 ## 6. Deep link ve meydan okuma linki
 - Firebase Dynamic Links Ağustos 2025'te kapatıldı, **kullanılmayacak**.
-- Kendi alan adımız + **Android App Links** (`/.well-known/assetlinks.json`, Spring'den servis edilir). iOS'a geçince **Universal Links** eklenecek.
+- Kendi alan adımız (**gulbyte.com**) + **Android App Links**. `/.well-known/assetlinks.json` sitenin nginx'inden statik olarak servis edilebilir, sitede bunun için hazır bir `location` var. iOS'a geçince **Universal Links** eklenecek.
 - **Uygulama yüklü değilse:** `/c/<id>` sayfası, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkine yönlendirir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
 - Aynı sayfa paylaşım önizlemesi (Open Graph) için skor kartını da gösterir.
 

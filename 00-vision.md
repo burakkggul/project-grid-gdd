@@ -46,7 +46,7 @@ Kaynaklar: [Singular](https://www.singular.net/blog/top-mobile-games/), [Gamemak
 4. **Sosyal katman:** Paylaşım kartı, meydan okuma linki ve haftalık lig.
 
 ## İsim adayları
-Mağazada ve alan adı olarak müsait olup olmadıkları kontrol edilecek ([açık sorular](open-questions.md)). Türkçe ve İngilizcede kolay okunan, "2048" içermeyen isimler:
+Mağazada ve marka aramasında müsait olup olmadıkları kontrol edilecek ([açık sorular](open-questions.md)). Ayrı bir alan adı şart değil: oyun, yayıncı markası **GulByte**'ın sitesinde `gulbyte.com/<oyun>` altında yer alacak. Türkçe ve İngilizcede kolay okunan, "2048" içermeyen isimler:
 
 | Aday | Not |
 |---|---|

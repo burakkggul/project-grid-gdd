@@ -45,7 +45,7 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 | **M1** | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. |
 | **M2** | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
 | **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki, tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses |
-| **M4** | Kapalı test | 7–8. hafta | Play Console hesabı, imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
+| **M4** | Kapalı test | 7–8. hafta | Play Console hesabı (✅ 2026-11-27'de açıldı), imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
 | **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
 | v1.1 | Lig, tekrar, arşiv, kozmetik | +4–6 hafta | KPI'lara göre önceliklendirilir |
 | v1.2 | iOS | +2–3 hafta | Apple Developer hesabı, TestFlight, App Store incelemesi, Universal Links |
@@ -53,8 +53,9 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 
 ### Kritik yol notları
 - **Kapalı test şartı:** Yeni kişisel Play geliştirici hesaplarında production'a çıkmadan önce kapalı testte en az 12 testçinin 14 gün boyunca katılmış olması gerekiyor (güncel şart, başvuru sırasında tekrar kontrol edilecek). Testçi listesini **M1'de** toplamaya başla. Bu testçiler aynı zamanda ilk sıralama topluluğu olacak.
-- **Alan adı** M2'den önce alınmalı (App Links ve meydan okuma sayfası için).
-- **Gizlilik politikası** sayfası, **hesap silme** (uygulama içi + web) ve Play "Veri güvenliği" formu M4'te zorunlu.
+- **Alan adı:** ✅ `gulbyte.com` alındı (2026-11-27). Meydan okuma sayfası ve App Links için bu alan adının altında bir yol mu, ayrı bir alan adı mı kullanılacağı açık soru ([#15](open-questions.md)).
+- **Gizlilik politikası** sayfası, **hesap silme** (uygulama içi + web) ve Play "Veri güvenliği" formu M4'te zorunlu. Sitenin kendi gizlilik sayfası hazır (`gulbyte.com/privacy`, `/tr/gizlilik`). Oyuna özel sayfalar `/<oyun>/privacy`, `/tr/<oyun>/gizlilik` ve `/<oyun>/delete-account` olacak.
+- **Play Console:** ✅ Kişisel hesap "GulByte" açıldı ve doğrulandı. Adım adım süreç ve kontrol listesi kod deposunda: `docs/play-console-kurulum.md`.
 - **Sunucu:** staging ortamı M2'nin başında hazır olmalı. Kapalı test (M4) staging'e değil prod'a bağlanır.
 - **Sunucu konumu** (Almanya / Türkiye) M2'den önce kararlaştırılmalı. Almanya seçilirse KVKK standart sözleşmesi ve Kurum'a bildirim M4'ten önce tamamlanmalı ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)).
 
