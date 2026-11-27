@@ -19,9 +19,10 @@ Bu dokümanda **v0** ile işaretlenen sayılar başlangıç önerisidir. Kesin d
 | 03 | [03-ux-ui.md](03-ux-ui.md) | Ekran akışı, wireframe'ler, kontroller, tutorial, erişilebilirlik |
 | 04 | [04-art-audio.md](04-art-audio.md) | Görsel dil, animasyon, ses |
 | 05 | [05-tech-overview.md](05-tech-overview.md) | Mimari, paket yapısı, backend, veri modeli, doğrulama |
-| 06 | [06-monetization-analytics.md](06-monetization-analytics.md) | Gelir modeli, reklam kuralları, eventler, KPI'lar |
+| 06 | [06-monetization-analytics.md](06-monetization-analytics.md) | Gelir modeli, reklam kuralları, eventler, KPI'lar, büyüme ve reklam bütçesi |
 | 07 | [07-scope-roadmap.md](07-scope-roadmap.md) | MVP kapsamı, kapsam dışı, kilometre taşları |
 | 08 | [08-learning-roadmap.md](08-learning-roadmap.md) | Kilometre taşlarına bağlı öğrenme planı |
+| 09 | [09-market-analysis.md](09-market-analysis.md) | Pazar analizi: doğrudan rakipler, günlük bulmaca pazarı, Türkiye, çıkarımlar |
 | — | [open-questions.md](open-questions.md) | Açık kararlar |
 
 ## Karar günlüğü
@@ -33,7 +34,7 @@ Bu dokümanda **v0** ile işaretlenen sayılar başlangıç önerisidir. Kesin d
 | 2026-11-27 | **Gerçek zamanlı 1v1 2048 fikrinden vazgeçildi** | Pazarda zaten var (2048 Multiplayer, 2048 Showdown, 2048 Fight) ve hiçbiri öne çıkmamış. Yeni bir oyunda eşleşecek oyuncu bulunamama riski çok yüksek. Teknik maliyeti en yüksek seçenek. |
 | 2026-11-27 | **Günlük bulmaca + asenkron rekabet** (A seçeneği) seçildi | Bulmaca, 2026'da anlamlı büyüyen tek büyük tür. Herkes aynı bulmacayı oynadığı için rakip beklemek gerekmiyor. Paylaşım ile organik büyüme mümkün. 4–8 haftalık MVP'ye uygun. |
 | 2026-11-27 | İleride **roguelite + ghost PvP** (B seçeneği) moduna büyüme hedefi | Tekrar izleme altyapısı (hamle listesi) ghost PvP'nin temeli olur. Bu pahalı iş, oyuncu kitlesi kanıtlandıktan sonra yapılır. |
-| 2026-11-27 | GDD, koddan **ayrı bir depoda** (`project-2048ish-gdd`) Markdown olarak tutulacak | Tasarım dokümanı kod geçmişinden bağımsız versiyonlanır ve ayrıca paylaşılabilir. Kod `project-2048ish` deposunda. |
+| 2026-11-27 | GDD, koddan **ayrı bir depoda** (`project-grid-gdd`) Markdown olarak tutulacak | Tasarım dokümanı kod geçmişinden bağımsız versiyonlanır ve ayrıca paylaşılabilir. Kod `project-grid` deposunda. |
 | 2026-11-27 | Ürün "2048" adını ve görünümünü kullanmayacak | Mekanik türün ortak malı ama isim ve görünüm değil. Mağazada yüzlerce klondan ayrışmak için de gerekli. |
 | 2026-11-27 | Backend **Java + Spring Boot**, **kendi sunucularımızda** çalışacak; Firebase kullanılmayacak | Geliştirici Spring'e aşina ve kendi sunucuları var. Veri ve maliyet kontrolü bizde, üçüncü taraf bulut bağımlılığı yok. |
 | 2026-11-27 | Kullanıcı verisi, hata kayıtları ve analitik **kendi sunucularımızda** tutulacak | Veri sorumlusu biziz; KVKK/GDPR yükümlülükleri ve hesap silme [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)'te. |
@@ -53,3 +54,8 @@ Bu dokümanda **v0** ile işaretlenen sayılar başlangıç önerisidir. Kesin d
 | 2026-11-27 | **gulbyte.com** tanıtım sitesi yayında: statik site, nginx, vega sunucusu (Almanya), EN/TR | Play'e web sitesi ve gizlilik politikası adresi gerekiyordu. Sitenin gizlilik sayfası `/privacy` ve `/tr/gizlilik`. Oyunun sayfaları `/<oyun>/privacy` ve `/tr/<oyun>/gizlilik` yoluyla eklenecek. |
 | 2026-11-27 | Site analitiği **Matomo log analytics**: sitede JS izleyici yok, IP loga yazılmadan kısaltılıyor | Engelleyici atlatma yok, çerez bildirimi gerekmiyor. Matomo Türkiye'de olduğu için AB'den Türkiye'ye tam IP aktarılmıyor. |
 | 2026-11-27 | Destek adresi `support@gulbyte.com` (Cloudflare Email Routing) | Herkese açık adres markalı. Google'ın kritik bildirimleri doğrudan Gmail'e geliyor. |
+| 2026-11-28 | Android paket adı (`applicationId`) **`com.gulbyte.katla`** | Play'e ilk yüklemeden sonra değiştirilemez, oyunun görünen adından bağımsız tutuldu. Türkçe karakter yok. Görünen ad (açık soru #1) ayrıca seçilecek. |
+| 2026-11-28 | Meydan okuma linki **web'de de oynanabilecek** (yalnızca linkle açılan bulmaca, tam web sürümü yok). Web'de reklam yok. | Paylaşımın önündeki "önce uygulamayı yükle" engeli kalkar; Wordle ve Waffle bu türde web'le büyüdü ([09 §5](09-market-analysis.md#5-günlük-bulmaca-pazarı)). Web bir oyuncu kazanma kanalı; reklam çerez onayı getirir ve dönüşümü düşürür ([06 §4](06-monetization-analytics.md#web-sürümünde-reklam)). Teknoloji ve skorun nereye yazılacağı açık soru #18, #19. |
+| 2026-11-28 | Mağaza metinlerinde "2048" yalnızca açıklamada "2048 tarzı" olarak geçecek; ürün adında ve görsellerde yok | Aramada "2048" baskın, tamamen yok saymak görünürlüğü düşürür. Ad ve görselde kullanmamak ayrışma ilkesini korur. |
+| 2026-11-28 | Kapalı test ve ilk çıkışta **ücretli reklam bütçesi 0 $**; KPI'lar tutarsa 100–300 $'lık ölçme testi | Oyuncu başı beklenen gelir (5–10 sent) yükleme maliyetinin (0,5–5 $) çok altında. Önce tutunma ve paylaşım kanıtlanır ([06 §6](06-monetization-analytics.md#6-büyüme-ve-reklam-bütçesi-oyuncu-kazanma)). |
+| 2026-11-28 | Depolar **`project-grid`** (kod) ve **`project-grid-gdd`** (GDD) olarak yeniden adlandırıldı (eski adları `project-2048ish`, `project-2048ish-gdd`). Uzak depolar GitHub'da `burakkggul/project-grid` ve `burakkggul/project-grid-gdd`. | Depo adları ürün adından bağımsız. Ürün adı hâlâ açık (soru #1). |

@@ -11,7 +11,7 @@ Her özellik ilgili GDD bölümüne bağlıdır. Bu listede olmayan hiçbir şey
 | 4 | Bulmaca üretici + zorluk botu | [02 §2](02-daily-and-competition.md#2-bulmaca-üretimi) |
 | 5 | Sunucuda hamle doğrulaması | [02 §9](02-daily-and-competition.md#9-hile-önleme), [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
 | 6 | Global, ülke ve arkadaş sıralaması + yüzdelik dilim | [02 §3](02-daily-and-competition.md#3-sıralamalar) |
-| 7 | Meydan okuma linki (App Links + Install Referrer) | [02 §4](02-daily-and-competition.md#4-meydan-okuma-challenge-linki), [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki) |
+| 7 | Meydan okuma linki (App Links + Install Referrer), uygulama yoksa web'de oynanabilir | [02 §4](02-daily-and-competition.md#4-meydan-okuma-challenge-linki), [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki) |
 | 8 | Seri + seri dondurucu | [02 §6](02-daily-and-competition.md#6-seri-streak) |
 | 9 | Metin/emoji paylaşım kartı | [02 §7](02-daily-and-competition.md#7-paylaşım-kartı) |
 | 10 | Pratik modu (çevrimdışı, undo var) | [01 §8](01-core-rules.md#8-günün-kuralları-haftalık-takvim-utc-günü), [03](03-ux-ui.md) |
@@ -44,7 +44,7 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 | **M0** | Kurulum + `core` | 1. hafta | Flutter/Android Studio kurulu. `core` paketi testleriyle hazır, CLI'dan oynanabiliyor. Referans vektörler geçiyor. |
 | **M1** | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. |
 | **M2** | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
-| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki, tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses |
+| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki (web'de oynanabilir sayfa dahil), tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses |
 | **M4** | Kapalı test | 7–8. hafta | Play Console hesabı (✅ 2026-11-27'de açıldı), imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
 | **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
 | v1.1 | Lig, tekrar, arşiv, kozmetik | +4–6 hafta | KPI'lara göre önceliklendirilir |

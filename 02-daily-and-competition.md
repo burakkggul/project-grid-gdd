@@ -27,7 +27,7 @@
 - Oyuncu bitirdiği herhangi bir bulmaca için (günlük, arşiv, pratik) "Meydan oku" der. Uygulama `https://<alan-adı>/c/<id>` biçiminde bir link üretir ve sistem paylaşım menüsünü açar.
 - Linki açan kişi:
   - Uygulama yüklüyse aynı bulmacaya gider (Android App Links).
-  - Yüklü değilse Play Store'a yönlenir. Kurulumdan sonra ilk açılışta meydan okuma yeniden açılır (deferred deep link, bkz. [05](05-tech-overview.md)).
+  - Yüklü değilse bulmaca **tarayıcıda oynanır** (web'de reklam yok, [06 §4](06-monetization-analytics.md#web-sürümünde-reklam)). Sonuç ekranında karşılaştırma ve "Uygulamayı yükle" düğmesi çıkar. Play Store'dan kurulumdan sonra ilk açılışta meydan okuma yeniden açılır (deferred deep link, bkz. [05](05-tech-overview.md)). Web skoru yalnızca karşılaşmaya yazılır ([açık soru #19](open-questions.md)).
 - Göndericinin skoru **alıcı oynamadan önce gösterilir** ("Ayşe 2.340 yaptı, geçebilir misin?"). Göndericinin hamleleri (ghost) ise ancak alıcı oynadıktan sonra izlenebilir.
 - **Bugünün günlük bulmacası için link:** Alıcı kendi resmî denemesini yapar. Meydan okuma sonucu iki kişi arasındaki karşılaşma kaydına yazılır ("Ayşe ile 3–1").
 - Meydan okumayı kabul eden kişi otomatik olarak arkadaş listesine eklenir (iki taraf da onaylarsa).

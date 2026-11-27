@@ -56,8 +56,8 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 
 ## 2. Depo yapısı
 İki ayrı depo var:
-- **`project-2048ish-gdd`**: bu doküman (GDD).
-- **`project-2048ish`**: kod, monorepo olarak:
+- **`project-grid-gdd`** ([GitHub](https://github.com/burakkggul/project-grid-gdd)): bu doküman (GDD).
+- **`project-grid`** ([GitHub](https://github.com/burakkggul/project-grid)): kod, monorepo olarak:
 
 ```
 /packages/core      # Dart: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor)
@@ -154,7 +154,7 @@ Redis anahtarları (türetilmiş, yeniden kurulabilir): `lb:{date}:global`, `lb:
 ## 6. Deep link ve meydan okuma linki
 - Firebase Dynamic Links Ağustos 2025'te kapatıldı, **kullanılmayacak**.
 - Kendi alan adımız (**gulbyte.com**) + **Android App Links**. `/.well-known/assetlinks.json` sitenin nginx'inden statik olarak servis edilebilir, sitede bunun için hazır bir `location` var. iOS'a geçince **Universal Links** eklenecek.
-- **Uygulama yüklü değilse:** `/c/<id>` sayfası, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkine yönlendirir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
+- **Uygulama yüklü değilse:** `/c/<id>` sayfası bulmacayı tarayıcıda oynatır (teknoloji [açık soru #18](open-questions.md)). Sayfadaki "Uygulamayı yükle" düğmesi, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkidir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
 - Aynı sayfa paylaşım önizlemesi (Open Graph) için skor kartını da gösterir.
 
 ## 7. Çevrimdışı davranış

@@ -35,11 +35,12 @@ Kaynaklar: [Singular](https://www.singular.net/blog/top-mobile-games/), [Gamemak
 | 2048 Multiplayer, 2048 Showdown, 2048 Fight | Gerçek zamanlı 2048 düellosu, ELO, ligler, battle royale | Mekanik + canlı PvP tek başına talep yaratmamış. Biz canlı PvP'ye değil ritüele oynuyoruz. |
 | Wordle ve NYT Games | Herkese aynı günlük bulmaca, tek deneme, emoji ile paylaşım | Günlük ritüel ve paylaşım modelinin kanıtı. Bizim uyarlamamız: birleştirme mekaniği + skor sıralaması. |
 | Block Blast ve benzeri ızgara bulmacaları | Basit ızgara, sonsuz oyun, reklam geliri | Basit ızgara bulmacalarının kitlesi çok büyük. Ama sonsuz oyun modeli ayrışmayı zorlaştırıyor. |
+| 2048 League, 2048 Daily Merge, Tempo 2048 | Herkese aynı günlük/haftalık 2048 tahtası; birinde lig ve skor doğrulama da var | Fikir yeni değil ama hiçbiri büyüyemedi (5+–500+ indirme). Asıl risk dağıtım. Ayrıntı: [09 · Pazar analizi](09-market-analysis.md). |
 | Hibrit-casual "flow/sort" oyunları | Trend mekanikler, yüksek reklam bütçesi | Bu yarışa girmiyoruz. |
 | Super Auto Pets, Turnbound | Asenkron PvP: oyuncunun karşısına başka oyuncuların kaydı çıkıyor | v2'de ghost PvP için model. |
 
 ## Ayrışma noktası
-"Birleştirme bulmacası" kalabalık bir alan. Biz şu dört şeyin **bir arada** olmasıyla ayrışıyoruz:
+"Birleştirme bulmacası" kalabalık bir alan ve "herkese aynı günlük 2048" fikrini deneyen küçük oyunlar da var ([09](09-market-analysis.md#2-doğrudan-rakipler-günlük-herkese-aynı-2048)). Biz şu dört şeyin **bir arada** olmasıyla ayrışıyoruz:
 1. **Hamle bütçesi:** Oyun "ne kadar dayanırsın" değil, "60 hamlede ne kadar iyi oynarsın" sorusu.
 2. **Herkese aynı seed:** Skorlar gerçekten karşılaştırılabilir.
 3. **Günün kuralı:** Haftanın her günü farklı bir mekanik kıvrımı var.
