@@ -10,12 +10,14 @@ Her bulmaca (günlük, pratik veya meydan okuma) şu verilerle tam olarak belirl
 | Alan | Tür | Örnek | Açıklama |
 |---|---|---|---|
 | `seed` | uint32 | `2891736401` | Bütün rastgeleliğin kaynağı |
-| `size` | int | `4` | Tahta kenarı (N×N) |
+| `size` | int | `4` | Tahta kenarı (N×N), 3 ile 8 arası |
 | `moveBudget` | int | `60` | Kullanılabilecek geçerli hamle sayısı |
 | `rules` | liste | `["walls"]` | Etkin günün kuralları (bkz. §8) |
 | `walls` | hücre listesi | `[[1,2],[2,1]]` | Sabit duvarlar (satır, sütun), 0 tabanlı |
 | `stones` | hücre listesi | `[]` | Başlangıç taşları |
 | `rulesetVersion` | int | `1` | Kurallar değişirse eski oyunlar eski sürümle tekrar oynatılabilsin diye |
+
+Motor geçersiz tanımları açık bir hatayla reddeder: tahta dışında kalan ya da iki kez verilen hücre, seed'in uint32 aralığı dışında olması, desteklenmeyen `rulesetVersion`.
 
 ## 2. Tahta ve öğeler
 - Tahta N×N hücreden oluşur. Koordinat `(satır, sütun)`, `(0,0)` sol üst köşe.
@@ -84,9 +86,10 @@ next():
   return z XOR (z >>> 14)            // uint32
 ```
 
-- İki bağımsız akış kullanılır:
+- Üç bağımsız akış kullanılır:
   - **Q akışı** (kare içeriği): başlangıç durumu `seed`
   - **P akışı** (konum): başlangıç durumu `seed XOR 0x9E3779B9`
+  - **K akışı** (bulmaca kurulumu, bkz. §8.1): başlangıç durumu `seed XOR 0x85EBCA6B`. Kurulum ayrı akıştan yapıldığı için duvar ve taş seçimi Q ile P'yi kaydırmaz.
 
 ### 7.2 Kare kuyruğu (Q)
 - Oyunun j'inci üretimi (`j = 0, 1, 2, …`, başlangıç kareleri dahil) `Q[j]` içeriğini kullanır.
@@ -125,6 +128,17 @@ Geçerli bir hamleden sonra en az bir boş hücre bulunması garantidir: tahta d
 
 Pratik modunda oyuncu kuralı ve tahtayı kendisi seçebilir.
 
+### 8.1 Bulmaca kurulumu
+Seed ve günün kuralından bulmaca tanımı (§1) şu sırayla kurulur. Bütün seçimler K akışından (§7.1) yapılır. Pratik modu bu kurulumu doğrudan kullanır. Günlük bulmacada sunucu da aynı kurulumu yapar, ardından zorluk botuyla eleme uygular ([02 §2](02-daily-and-competition.md#2-bulmaca-üretimi)).
+
+**Seçim yöntemi:** Sıralı bir aday listesinden tekrarsız seçim yapılır. Her seçimde `i = K.next() % adaySayısı` hesaplanır, `aday[i]` alınır ve listeden çıkarılır.
+
+1. **Karışık gün (Pazar):** Aday listesi `[walls, multiplier, stones, joker]`. Bu listeden 2 kural seçilir.
+2. **Duvarlar** (kural etkinse): Merkez 2×2 bölgenin hücreleri satır öncelikli sırayla aday listesidir. 4×4 tahtada bunlar `(1,1) (1,2) (2,1) (2,2)`. Bu listeden 2 duvar seçilir.
+3. **Başlangıç taşları** (kural etkinse): Duvar olmayan bütün hücreler, satır öncelikli sırayla aday listesidir. Bu listeden 2 taş seçilir.
+
+Taş yeri seçilirken başlangıç kareleri henüz yoktur. Kareler, taşlar yerleştikten sonra P akışıyla boş hücrelere düşer (§7.4).
+
 ## 9. Oyun sonu
 Oyun şu iki durumdan birinde biter:
 - Hamle bütçesi biter (`kullanılan = moveBudget`), veya
@@ -148,3 +162,10 @@ Gösterim: `_` boş, `W` duvar, `★` Joker, `S` taş, `4x` ×2 işaretli 4. Her
 | 9 | `2 2 2 2` | L | `4 4 _ _` | 4, 4 (k=2, Σ=8) | floor(8×3/2) = **12** |
 
 Örnek 8'de taş kayar ama birleşmez. Taş, önündeki ve arkasındaki kareler için normal bir öğe gibi davranır.
+
+## 11. Tekrar oynatma ve doğrulama
+Sunucu, gönderilen hamle dizisini (`"LLUR…"`) bulmaca tanımı üzerinde baştan oynatır ([05 §1](05-tech-overview.md#1-mimari)). Bu sırada şu kurallar geçerlidir:
+
+- İstemci yalnızca geçerli hamleleri kaydeder. Bu yüzden dizide **tek bir geçersiz hamle**, bilinmeyen bir harf ya da **oyun bittikten sonra gelen bir hamle** bulunursa gönderimin tamamı reddedilir. Hatalı kısım atlanıp kalanı sayılmaz.
+- Bitmemiş bir oyun da tekrar oynatılabilir. Sonuçta `finished: false` yazar. Yarıda bırakılmış bir günlük oyunun kabul edilip edilmeyeceğine sunucu karar verir.
+- Çıktı alanları: skor, en büyük kare, kullanılan hamle, kırılan taş sayısı ve `finished`. `engine verify` komutunun girdi, çıktı ve çıkış kodları kod deposunun README dosyasında tanımlı.
