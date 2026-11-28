@@ -52,7 +52,7 @@ Oyuncu bir yön seçer: `U` (yukarı), `D` (aşağı), `L` (sol), `R` (sağ).
 | Joker | Joker | Normal `4` |
 | Taş | herhangi biri | Birleşmez |
 
-- ×2 işaretleri birleşim karesine **geçmez**. İşaret yalnızca o birleşmenin skorunu etkiler (§5).
+- ×2 işareti birleşim karesine **geçer**: çiftte en az bir işaretli kare varsa birleşim karesi de işaretlidir. İki işaretli kare birleşirse sonuçta **tek** işaret kalır. Böylece işaretli kare büyüdükçe katıldığı her birleşmenin skorunu katlar (§5); "altın kareyi koru ve büyüt" stratejisi buradan gelir.
 - Birleşim karesi, segmentte o çiftin ön uca yakın olanının yerine yerleşir (adım 5'teki sıkıştırma ile).
 
 ## 5. Skor
@@ -156,10 +156,11 @@ Gösterim: `_` boş, `W` duvar, `★` Joker, `S` taş, `4x` ×2 işaretli 4. Her
 | 3 | `2 2 2 _` | R | `_ _ 2 4` | sağdaki iki 2 birleşir: 4 (k=1) | **4** |
 | 4 | `2 W 2 2` | L | `2 W 4 _` | 4 (k=1) | **4** |
 | 5 | `★ 8 _ _` | R | `_ _ _ 16` | 16 (k=1) | **16** |
-| 6 | `4x 4 _ _` | L | `8 _ _ _` | 8 × 2 = 16 (k=1) | **16** |
+| 6 | `4x 4 _ _` | L | `8x _ _ _` | 8 × 2 = 16 (k=1), işaret 8'e geçer | **16** |
 | 7 | `2 S 2 _` | L | `2 S 2 _` | Yok, değişiklik de yok | Geçersiz hamle |
 | 8 | `_ 2 S 2` | L | `2 S 2 _` | Yok | **0** (geçerli: kareler kaydı) |
 | 9 | `2 2 2 2` | L | `4 4 _ _` | 4, 4 (k=2, Σ=8) | floor(8×3/2) = **12** |
+| 10 | `8x 8x 4 4x` | L | `16x 8x _ _` | 16 × 4 = 64, 8 × 2 = 16 (k=2, Σ=80); iki işaret tek işarete iner | floor(80×3/2) = **120** |
 
 Örnek 8'de taş kayar ama birleşmez. Taş, önündeki ve arkasındaki kareler için normal bir öğe gibi davranır.
 

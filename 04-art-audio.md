@@ -45,7 +45,7 @@ Bu tür oyunlarda tatmin hissinin büyük kısmı efektlerden gelir. Bütün efe
 | Taş hasarı | 150 ms | Taşta çatlak belirir, küçük toz parçacıkları |
 | Taş kırılması | 300 ms | Taş 4–6 parçaya ayrılıp düşer ve kaybolur, "+32" yazısı çıkar |
 | Joker birleşmesi | 250 ms | Jokerin renkli geçişi hedef kareye akar, yıldız parçacıkları saçılır |
-| ×2 işaretli birleşme | 200 ms | Rozet karenin içine "emilir", puan yazısı altın renkte çıkar |
+| ×2 işaretli birleşme | 200 ms | Rozet birleşim karesine geçer ve kısa bir parlamayla büyüyüp küçülür, puan yazısı altın renkte çıkar |
 | Geçersiz hamle | 80 ms | Tahta yatayda 4 px hafifçe sallanır |
 | Son 10 hamle | — | Hamle sayacı vurgu rengine döner, son 3 hamlede hafifçe atar |
 | Oyun sonu | 600 ms | Tahta kararır, skor sayarak yükselir, yüzdelik dilim "damga" gibi iner |
