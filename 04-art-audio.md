@@ -58,31 +58,34 @@ Titreşim, efektin "dokunulan" yarısıdır. İyi kullanıldığında oyuna fizi
 1. **Görüntü ve sesle aynı karede.** Titreşim, birleşme pop'unun tepe noktasında ve sesin vurduğu anda tetiklenir.
 2. **Hamle başına tek olay.** Bir hamlede birden fazla şey olursa en güçlü olay çalınır. Tek istisna kombo deseni.
 3. **Değerle büyür.** Efekt kademeleriyle (§2.2) aynı üç basamak kullanılır.
-4. **Kısa ve net.** Uzun vızıltı yok. Tek bir vuruş 20 ms'yi, bir desen 300 ms'yi geçmez.
+4. **Sıradan kısa, nadir olan imzalı.** Her hamlede gelen titreşim 15 ms'yi geçmez ve hafiftir. Nadir büyük anlar (1024+, rekor, oyun sonu) kalp atışı ve deprem gibi tanınır **imza desenler** alır; bunlar da 800 ms'yi geçmez. Sürekli vızıltı yok.
 5. **Kontrol oyuncuda.** Ayarlarda: Kapalı / Hafif / Normal / Güçlü. Ayrıca her hamlede gelen "hamle tıkı" ayrı bir anahtarla kapatılabilir.
 
 ### 3.2 Olay haritası
-Android 11 ve üzeri, destekleyen cihazlarda **zengin titreşim ilkelleri** (`VibrationEffect.Composition`: TICK, LOW_TICK, CLICK, THUD, SPIN, QUICK_RISE, SLOW_RISE) kullanılır. Desteklemeyen cihazlarda Flutter'ın standart `HapticFeedback` çağrılarına düşülür.
+Android'de motor bir platform kanalıyla (`katla/haptics`) **doğrudan**, her adımın süresi ve gücü verilerek sürülür (`VibrationEffect.createWaveform`). Sistemin hazır dokunma efektleri (`performHapticFeedback`, Flutter `HapticFeedback`) kullanılmaz: HyperOS'ta (POCO X6 Pro) kayıtta "çalındı" görünüp hissedilmediler. Güç kontrolü olmayan cihazlarda açık adımlar tam güçle çalınır; Android dışında `HapticFeedback` yedeği kullanılır.
 
-| Olay | Zengin titreşim (Android 11+) | Yedek (`HapticFeedback`) |
+Desenler `süre(ms)@güç(0–255)` biçiminde; `—80` 80 ms sessizlik.
+
+| Olay | Desen | Toplam |
 |---|---|---|
-| Geçerli hamle, birleşme yok | LOW_TICK, şiddet 0,3 | `selectionClick` |
-| Geçersiz hamle | Yok | Yok |
-| Sakin birleşme (4–64) | CLICK, şiddet 0,4 → 0,6 (değerle artar) | `lightImpact` |
-| Canlı birleşme (128–512) | CLICK 0,8 + 30 ms sonra TICK 0,5 | `mediumImpact` |
-| Kutlama (1024+) | THUD 1,0 + QUICK_RISE 0,7 | `heavyImpact` |
-| Kombo (k ≥ 2) | k adet TICK, 50 ms arayla, şiddet artarak (en fazla 4); birleşme seslerinin notalarıyla eş zamanlı | k adet `lightImpact` (en fazla 3) |
-| Taş kırılması | THUD 0,7 | `mediumImpact` |
-| Joker birleşmesi | SPIN 0,6 | `mediumImpact` |
-| ×2 işaretli birleşme | CLICK + 40 ms sonra CLICK (çift vuruş) | 2 × `lightImpact` |
-| Son 3 hamle | Her hamlede LOW_TICK 0,5 | `selectionClick` |
-| Oyun sonu | SLOW_RISE 0,6 + CLICK 1,0 | `heavyImpact` |
-| Kişisel rekor / ilk %10 | QUICK_RISE + CLICK + CLICK | 2 × `heavyImpact` |
-| Buton dokunuşu | TICK 0,3 | `selectionClick` |
+| Geçerli hamle, birleşme yok | 8@70 | 8 ms |
+| Geçersiz hamle | Yok | — |
+| Sakin birleşme (4–64) | 12@95 → 12@155 (değerle artar) | 12 ms |
+| Canlı birleşme (128–512) | 22@230, 25@70 (vuruş + sönen yankı) | 47 ms |
+| Kombo (k ≥ 2) | k vuruş 16 ms, —45 arayla, güç 120 → 170 → 215 → 255 (en fazla 4) | ≤ 199 ms |
+| ×2 işaretli birleşme | **Kalp atışı:** 22@170 —85 34@255 | 141 ms |
+| Son 3 hamle | Hafif kalp atışı: 16@90 —80 22@140 | 118 ms |
+| Taş kırılması | Çatırdama: 18@255 —12 14@190 —18 12@140 —24 10@80 | 108 ms |
+| Kutlama (1024+) | **Deprem:** 24 × 20 ms, hızlı yükselen, titreyerek sönen güç | 480 ms |
+| Oyun sonu | İki yavaşlayan kalp atışı: 30@220 —110 45@255 —380 26@120 —140 38@150 | 769 ms |
+| Kişisel rekor | Üç yükselen vuruş (18@140 —60 20@190 —50 24@255 —40) + kısa deprem (10 × 20 ms) | 452 ms |
+| Joker birleşmesi | Şimdilik sakin birleşme gibi | — |
+
+Hamle başına tek desen çalınır; birden fazla olay varsa sıralama: oyun sonu > deprem > taş > kombo > ×2 > canlı birleşme > son 3 hamle > sakin birleşme > kayma. Rekor deseni, rozetle birlikte hamlenin deseninden sonra çalınır.
 
 ### 3.3 Uygulama notları
 - Flutter'ın `HapticFeedback` sınıfı yalnızca birkaç hazır seviye sunuyor. Zengin desenler için Android tarafında küçük bir **platform kanalı** (Kotlin) yazılır. Bu, mobil öğrenme açısından da iyi bir egzersiz ([08](08-learning-roadmap.md)).
-- Platform kanalı açılışta cihazın hangi ilkelleri desteklediğini (`areAllPrimitivesSupported`) bir kez kontrol eder ve sonucu saklar.
+- Zengin titreşim ilkelleri (`VibrationEffect.Composition`) bilerek kullanılmadı: test cihazı POCO X6 Pro hiçbirini desteklemiyor (`supportedPrimitives = []`). Dalga biçimi (waveform) her cihazda çalışıyor.
 - Sistemde dokunma geri bildirimi kapalıysa oyunun varsayılanı da **Kapalı** olur.
 - **Test cihazları:** En az bir iyi titreşim motorlu cihaz (ör. Pixel) ve bir ucuz cihaz. Ucuz cihazlarda motor ağır ve vızıltılı çalışır; orada desenler kısaltılır ve kombo deseni tek vuruşa indirilir.
 - iOS'a geçince aynı harita Core Haptics ile karşılanır (v1.2).

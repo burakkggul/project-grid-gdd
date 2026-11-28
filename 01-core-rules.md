@@ -128,6 +128,8 @@ Geçerli bir hamleden sonra en az bir boş hücre bulunması garantidir: tahta d
 
 Pratik modunda oyuncu kuralı ve tahtayı kendisi seçebilir.
 
+**Süreli oyun (yalnızca pratik):** Kural ve sınır bağımsızdır: her kural hamle bütçesiyle ya da süreyle oynanabilir (menüde "Hamle sınırı / 90 saniye" seçici). Süreli oyunda kuralın tahtası aynen kurulur, yalnızca hamle sınırı kalkar (motora `moveBudget = 9999` verilir). Süre 90 saniye; ilk geçerli hamleyle başlar, uygulama arka plana geçince durur. 128+ kare oluşturan hamle +2 sn, kombolu hamle (k ≥ 2) +1 sn kazandırır; ikisi birden olursa yalnızca +2 sn. Süre dolunca ya da tahta tıkanınca oyun biter. Geri alma yok. Rekor her kural ve sınır için ayrı tutulur (ör. `stones`, `stones.timed`). Süre istemcide tutulduğu ve hamle listesinden doğrulanamadığı için süreli oyun şimdilik günlük yarışmaya girmez.
+
 ### 8.1 Bulmaca kurulumu
 Seed ve günün kuralından bulmaca tanımı (§1) şu sırayla kurulur. Bütün seçimler K akışından (§7.1) yapılır. Pratik modu bu kurulumu doğrudan kullanır. Günlük bulmacada sunucu da aynı kurulumu yapar, ardından zorluk botuyla eleme uygular ([02 §2](02-daily-and-competition.md#2-bulmaca-üretimi)).
 
