@@ -118,7 +118,8 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 - **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucularımızda. Matomo zaten kurulu ve **Türkiye'de** (`ua.burakgul.com.tr`). gulbyte.com sitesi site ID 2 olarak, log analytics ile bağlı. Oyun için ayrı bir site ID açılacak.
 - **Yedekleme:** Günlük `pg_dump`, şifrelenmiş ve sunucu dışı bir yere kopyalanır. Geri yükleme ayda bir denenir. Redis yedeklenmez, PostgreSQL'den yeniden kurulur.
 - **İzleme:** Spring Actuator + Prometheus/Grafana veya basit bir uptime kontrolü. Disk ve sertifika süresi uyarıları.
-- **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. Aynı sunucuda ayrı Compose projeleri olarak başlanabilir.
+- **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. **Kapalı test (M4) geliştiricinin evdeki sunucusunda** çalışır. **Canlı (M5) Türkiye'de bir VPS'e** taşınır: aynı Compose dosyası, `pg_dump` ile veri ve DNS değişikliği. Betadaki hesaplar ve seriler canlıya taşınır.
+- **Adres:** Uygulama sunucuya IP ile değil alan adıyla bağlanır (ör. `api.gulbyte.com`). Evden VPS'e geçişte uygulama güncellemesi gerekmez.
 - **Gizli bilgiler:** JWT imza anahtarı, veritabanı şifresi ve Google servis hesabı ortam değişkeni veya dosya olarak tutulur, depoya **asla** girmez.
 
 ### 4.4 Veri sorumluluğu (KVKK / GDPR)
@@ -126,12 +127,13 @@ Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki
 - **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Google bağlamada yalnızca Google'ın kullanıcı kimliği (`sub`) saklanır. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
 - **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /v1/me` + web sayfası).
 - **Gizlilik politikası** ve Play "Veri güvenliği" formu bu bölüme göre doldurulur.
-- **Sunucu konumu:** Mevcut sunucular **Almanya'da**.
+- **Sunucu konumu (karar 2026-11-29):** Oyuncu verisi **Türkiye'de** tutulur: kapalı testte evdeki sunucuda, canlıda Türkiye'de bir VPS'te. Böylece Türkiye'deki oyuncular için yurt dışına aktarım yok. Aşağıdaki notlar karar öncesi değerlendirme.
+- Mevcut sunucular (vega, site) **Almanya'da**.
   - GDPR açısından Almanya sorun değil.
   - KVKK açısından Türkiye'deki kullanıcıların verisini yurt dışında tutmak **yurt dışına aktarım** sayılır. Haziran 2024'ten beri bu, barındırma şirketiyle KVKK standart sözleşmesi imzalanıp 5 iş günü içinde Kurum'a bildirilerek yapılabiliyor.
   - Alternatif: prod'u (PostgreSQL + Redis + Spring) Türkiye'de uygun fiyatlı bir sunucuda tutmak. Kişisel veri içermeyen staging ve GlitchTip Almanya'da kalabilir.
   - **Matomo Türkiye'de.** Türkiye'deki kullanıcılar için KVKK açısından sade. AB'deki kullanıcıların analitik verisi ise Türkiye'ye aktarılmış olur. Bu yüzden Matomo'ya tam IP ve kullanıcı kimliği gönderilmez, gizlilik politikasında aktarım belirtilir.
-  - Karar: [açık sorular](open-questions.md).
+  - Dikkat: GlitchTip Almanya'da kalırsa çökme raporları yurt dışına gider; kişisel veri içermemeli. Sunucuya giden trafik yurt dışından geçen bir vekil (ör. Cloudflare Tunnel) kullanırsa bu da gizlilik politikasında belirtilir.
 
 ## 5. Veri modeli (taslak, PostgreSQL)
 ```

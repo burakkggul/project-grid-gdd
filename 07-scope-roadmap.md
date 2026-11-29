@@ -58,8 +58,8 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 - **Gizlilik politikası** sayfası, **hesap silme** (uygulama içi + web) ve Play "Veri güvenliği" formu M4'te zorunlu. Sitenin kendi gizlilik sayfası hazır (`gulbyte.com/privacy`, `/tr/gizlilik`). Oyuna özel sayfalar `/ikizle/privacy`, `/tr/ikizle/gizlilik` ve `/ikizle/delete-account` olacak.
 - **Marka tescili (M4 öncesi):** "Ikizle" için TÜRKPATENT'e sınıf 9 (oyun yazılımı) ve 41 (çevrim içi oyun hizmetleri) başvurusu, kapalı test başlamadan yapılır. Önce TÜRKPATENT'in kendi aramasında (e-Devlet) son başvurular kontrol edilir, çünkü TMview yayınlanmamış başvuruları göstermiyor. AB tescili (EUIPO) yurt dışında büyüme görülürse sonra değerlendirilir.
 - **Play Console:** ✅ Kişisel hesap "GulByte" açıldı ve doğrulandı. Adım adım süreç ve kontrol listesi kod deposunda: `docs/play-console-kurulum.md`.
-- **Sunucu:** staging ortamı M2'nin başında hazır olmalı. Kapalı test (M4) staging'e değil prod'a bağlanır.
-- **Sunucu konumu** (Almanya / Türkiye) M2'den önce kararlaştırılmalı. Almanya seçilirse KVKK standart sözleşmesi ve Kurum'a bildirim M4'ten önce tamamlanmalı ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)).
+- **Sunucu:** staging ortamı M2'nin başında hazır olmalı. Kapalı test (M4) staging'e değil, evdeki sunucudaki beta ortamına bağlanır; canlıda (M5) bu ortam Türkiye'deki VPS'e taşınır. Sunucu kurulumu ve işletimi geliştiricide.
+- **Sunucu konumu:** ✅ Türkiye (karar 2026-11-29): beta evde, canlı Türkiye'de VPS ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)). Yurt dışı aktarım bildirimi gerekmiyor.
 
 ## 4. Riskler
 | Risk | Olasılık | Etki | Azaltma |
