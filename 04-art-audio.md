@@ -29,9 +29,9 @@ Bu tür oyunlarda tatmin hissinin büyük kısmı efektlerden gelir. Bütün efe
 ### 2.2 Efekt kademeleri
 | Kademe | Ulaşılan kare | Görsel | Ses | Titreşim (bkz. §3) |
 |---|---|---|---|---|
-| Sakin | 4 – 64 | Pop (ölçek 1,0 → 1,12 → 1,0) | Yumuşak "tık", değerle bir nota tizleşir | Hafif |
-| Canlı | 128 – 512 | Pop + karenin renginde 6–10 parçacık + kısa parlama halkası | Daha dolgun "tık" + hafif çınlama | Orta |
-| Kutlama | 1024 ve üzeri | Güçlü pop + 16–24 parçacık + tahtada 120 ms hafif sarsıntı + ekran kenarında renkli parlama | Kısa akor | Güçlü, yükselen desen |
+| Sakin | 4 – 64 | Pop (ölçek 1,0 → 1,12 → 1,0) | "Tok-tık", pes | Hafif |
+| Canlı | 128 – 512 | Pop + karenin renginde 6–10 parçacık + kısa parlama halkası | "Tok-tık", orta perde | Orta |
+| Kutlama | 1024 ve üzeri | Güçlü pop + 16–24 parçacık + tahtada 120 ms hafif sarsıntı + ekran kenarında renkli parlama | "Tok-tık", en tiz | Güçlü, yükselen desen |
 
 ### 2.3 Olaylara göre efektler
 | Olay | Süre | Görsel |
@@ -72,7 +72,7 @@ Desenler `süre(ms)@güç(0–255)` biçiminde; `—80` 80 ms sessizlik.
 | Geçersiz hamle | Yok | — |
 | Sakin birleşme (4–64) | 12@95 → 12@155 (değerle artar) | 12 ms |
 | Canlı birleşme (128–512) | 22@230, 25@70 (vuruş + sönen yankı) | 47 ms |
-| Kombo (k ≥ 2) | k vuruş 16 ms, —45 arayla, güç 120 → 170 → 215 → 255 (en fazla 4) | ≤ 199 ms |
+| Kombo (k ≥ 2) | k vuruş 16 ms, —74 arayla (sakin kademedeki birleşme notalarıyla aynı aralık), güç 120 → 170 → 215 → 255 (en fazla 4) | ≤ 286 ms |
 | ×2 işaretli birleşme | **Kalp atışı:** 22@170 —85 34@255 | 141 ms |
 | Son 3 hamle | Hafif kalp atışı: 16@90 —80 22@140 | 118 ms |
 | Taş kırılması | Çatırdama: 18@255 —12 14@190 —18 12@140 —24 10@80 | 108 ms |
@@ -94,9 +94,20 @@ Hamle başına tek desen çalınır; birden fazla olay varsa sıralama: oyun son
 - **Varsayılan:** Arka plan müziği yok, efektler açık. Günlük bulmaca oyuncuları genelde sessiz ortamda veya kulaklıksız oynar.
 - **Efektler:** Ahşap ve mermer tıkırtısı gibi yumuşak, organik sesler.
   - Kayma: kısa ve hafif bir sürtünme.
-  - Birleşme: kare değeri yükseldikçe **pentatonik gamda bir nota yükselen** bir "tık". Kombolar kendiliğinden küçük melodiler oluşturur.
+  - Birleşme: neşeli bir odun **"tok-tık"**ı. Oynadıkça müzik: arkada I – vi – IV – V ilerleyişi döner, her birleşme o anki akorun bir notasını çalar. Kare değeri yüksekliği belirler (4 pes, 2048+ tiz); bir önceki notadan küçük adımla yürüyen notalar tercih edilir, küçük rastgelelik tekrarı kırar. Müzik La majörde başlar.
+  - Müzik oyunun ilerleyişiyle heyecanlanır (hamle bütçesi; süreli oyunda geçen süre, ek süre müziği biraz geri sakinleştirir):
+
+    | Kademe | Ne zaman | Müzik |
+    |---|---|---|
+    | Sakin | İlk %40 | Akor 4 hamlede bir değişir, birleşme başına bir nota (kombo: notalar 90 ms arayla) |
+    | Canlı | %40–75 | Akor 2 hamlede bir, bir nota fazla, biraz daha tiz |
+    | Coşku | %75'ten sonra | Ton bir basamak yukarı (Si majör), iki nota fazla |
+    | Son düzlük | Son 3 hamle / son 10 sn | Gerilim akoru (V) sabit; oyun bitince ana akora çözülen kısa kapanış |
+
+  - 128 ve 1024'e ilk ulaşıldığında kısa bir kutlama arpeji çalar.
   - Taş kırma: kuru çatlama sesi.
   - Oyun sonu: kısa ve sıcak bir akor.
+- **Durum (MVP):** Yalnızca birleşme sesi ve ondan doğan müzik var. Ses: odun üstüne yumuşak bir "tok", 35 ms sonra bir beşli üstte küçük bir tahta blok "tık"ı. Kod ile sentezlenir (`tools/sfx/synth_merge.py`, 48 kHz): La ve Si majörün akor sesleri, E3–B5 arası 24 nota. Nota seçimi `app/lib/feedback/melody.dart`. Denenip beğenilmeyenler: notalı marimba, çan, kalimba, keçe piyano, vibrafon, baloncuk, jöle, su damlası, yankılı sürümler; düz pes "tok" beğenildi ama "daha neşeli" istendi; ilk müzik denemesi Do majördeydi, kullanıcı bir buçuk ton pesini seçti. Kulaklıkta tık olmaması için her ses yumuşak başlar, sıfıra yumuşak söner; script bunu yazmadan önce denetler. Kayma, taş kırma, geçersiz hamle ve buton sesleri v1.1'e kaldı. Ses aç/kapa düğmesi kural menüsünde.
 - **Müzik (isteğe bağlı):** Ayarlardan açılabilen sakin bir lo-fi döngü (v1.1).
 - **Kaynak:** Telifsiz veya CC0 lisanslı ses kütüphaneleri ya da kendi kayıtlarımız. Lisansı belirsiz hiçbir varlık kullanılmaz.
 
@@ -105,6 +116,6 @@ Hamle başına tek desen çalınır; birden fazla olay varsa sıralama: oyun son
 - Duvar, taş (2 durum), joker, ×2 rozeti
 - Uygulama ikonu (adaptive icon: ön plan + arka plan katmanı)
 - Mağaza görselleri: 1 özellik grafiği, 4–6 ekran görüntüsü
-- Ses efektleri: kayma, 13 birleşme notası, taş kırma, geçersiz hamle, oyun sonu, buton
+- Ses efektleri: 24 notalık birleşme sesi bankası; oyun sonu kapanışı bu notalarla (kayma, taş kırma, geçersiz hamle, buton: v1.1)
 
 Kare görselleri büyük ihtimalle **kodla çizilir** (Flutter `CustomPainter` veya widget'lar). Böylece tema değiştirmek ve kozmetik paket eklemek kolaylaşır, uygulama boyutu küçük kalır.
