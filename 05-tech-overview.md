@@ -44,7 +44,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 2. Bu program `dart compile exe` ile **tek bir çalıştırılabilir dosyaya** derlenir. Derleme Docker çok aşamalı build içinde yapılır, dosya Spring imajına kopyalanır.
 3. Spring bu dosyayı `ProcessBuilder` ile çalıştırır. Girdiyi stdin'den JSON olarak verir, sonucu stdout'tan JSON olarak okur:
    - `engine verify`: bulmaca tanımı + hamle dizisi → skor, en büyük kare, kullanılan hamle, geçerli mi
-   - `engine generate`: tarih + gün kuralı → zorluk botuyla doğrulanmış bulmaca tanımı
+   - `engine generate --date --seed`: tarih + seed → günün kuralı (core takviminden) ve bulmaca tanımı. Zorluk botu sonra bu komuta eklenecek.
 4. Ayrı bir servis, port ya da ağ bağlantısı yoktur. Programın açılması birkaç on milisaniye sürer. Günde oyuncu başına tek gönderim olduğu için bu yeterlidir.
 
 **Sonuç:** Kurallar tek yerde, telefon ve sunucu birebir aynı kodu çalıştırıyor, kurallar arasında kayma riski yok.
@@ -141,8 +141,9 @@ users            (id, display_name, country, created_at, streak, best_streak,
                   freezes, tier, deleted_at)
 auth_identities  (user_id, provider[install|google], subject, created_at)
 refresh_tokens   (id, user_id, hash, expires_at, revoked_at)
-dailies          (date PK, puzzle_no, rule, size, move_budget, walls, stones,
-                  ruleset_version, seed /* gizli, API'den yalnızca start ile */)
+dailies          (date PK, puzzle_no, rule,
+                  puzzle jsonb /* core Puzzle.toJson, seed dahil; gizli,
+                                  API'den yalnızca start ile */)
 attempts         (user_id, date, started_at, submitted_at, duration_ms,
                   moves, score, max_tile, moves_used, stones_broken,
                   verified, flagged)       -- PK (user_id, date)
