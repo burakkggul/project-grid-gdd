@@ -49,7 +49,7 @@
 Metin + emoji formatı her mesajlaşma uygulamasında çalışır. Örnek:
 
 ```
-<Oyun adı> #142 · Salı: Duvarlar
+Ikizle #142 · Salı: Duvarlar
 🟦🟩🟨🟧  2.340 puan
 En büyük: 256 · İlk %12
 <link>

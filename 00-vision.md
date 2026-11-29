@@ -46,8 +46,10 @@ Kaynaklar: [Singular](https://www.singular.net/blog/top-mobile-games/), [Gamemak
 3. **Günün kuralı:** Haftanın her günü farklı bir mekanik kıvrımı var.
 4. **Sosyal katman:** Paylaşım kartı, meydan okuma linki ve haftalık lig.
 
-## İsim adayları
-Mağazada ve marka aramasında müsait olup olmadıkları kontrol edilecek ([açık sorular](open-questions.md)). Ayrı bir alan adı şart değil: oyun, yayıncı markası **GulByte**'ın sitesinde `gulbyte.com/<oyun>` altında yer alacak. Türkçe ve İngilizcede kolay okunan, "2048" içermeyen isimler:
+## İsim
+**Karar (2026-11-29): Ikizle** (Türkçe mağaza sayfasında "İkizle", logoda küçük harfle "ikizle"). "İkizini bul, eşle" demek; sondaki "-le" Wordle, Quordle gibi günlük bulmacaları çağrıştırıyor. Gerekçe ve kontroller [karar günlüğünde](README.md#karar-günlüğü).
+
+İlk aday listesi: Ayrı bir alan adı şart değil: oyun, yayıncı markası **GulByte**'ın sitesinde `gulbyte.com/ikizle` altında yer alacak. Türkçe ve İngilizcede kolay okunan, "2048" içermeyen isimler:
 
 | Aday | Not |
 |---|---|
@@ -55,4 +57,4 @@ Mağazada ve marka aramasında müsait olup olmadıkları kontrol edilecek ([aç
 | **Doubly** | Kısa, ikiye katlama mekaniğine gönderme |
 | **Pairly** | Eşleştirme vurgusu, sevimli ton |
 | **Fuse Daily** | Net ama jenerik |
-| **Katla** | Türkçe "ikiye katla" ve "kat"; global telaffuzu kolay |
+| **Katla** | Türkçe "ikiye katla" ve "kat"; global telaffuzu kolay. **Elendi:** "Katla: 2048 Drop & Merge" iki mağazada da var. |

@@ -97,7 +97,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 | **Zamanlanmış işler** | Spring `@Scheduled`: gece `engine generate` ile 14 gün ilerisinin bulmacalarını üretme ([02 §2](02-daily-and-competition.md#2-bulmaca-üretimi)), skor dağılımı güncelleme, haftalık lig kapanışı (v1.1) |
 | **Uygulama bütünlüğü** | **Play Integrity API:** istemci bütünlük token'ı alır, sunucu Google API'siyle doğrular. Değiştirilmiş APK'ların ve botların işini zorlaştırır. |
 | **Oran sınırlama** | Ters vekilde IP bazlı, uygulamada kullanıcı bazlı (Bucket4j + Redis) |
-| **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi. Hepsi **gulbyte.com** altında. Statik tanıtım sitesi zaten yayında (nginx, vega, Almanya). Gizlilik sayfaları sitede statik olarak durur (`/<oyun>/privacy`, `/tr/<oyun>/gizlilik`). Dinamik yollar (`/c/`, hesap silme talebi) nginx'ten Spring'e yönlendirilir ([açık soru #15](open-questions.md)). |
+| **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi. Hepsi **gulbyte.com** altında. Statik tanıtım sitesi zaten yayında (nginx, vega, Almanya). Gizlilik sayfaları sitede statik olarak durur (`/ikizle/privacy`, `/tr/ikizle/gizlilik`). Dinamik yollar (`/c/`, hesap silme talebi) nginx'ten Spring'e yönlendirilir ([açık soru #15](open-questions.md)). |
 
 ### 4.2 API taslağı (v1)
 | Uç nokta | Açıklama |

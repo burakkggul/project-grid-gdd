@@ -99,7 +99,7 @@ Bizim kurallarımızın her biri bu türde daha önce kullanılmış:
 | # | Çıkarım | Önerilen eylem |
 |---|---|---|
 | 1 | Asıl risk dağıtım; rakiplerin hiçbiri 1.000 indirmeyi geçememiş. | Büyüme planını MVP'nin kapsamına al. Paylaşım kartı ve meydan okuma linki zaten MVP'de, onları en güçlü hâlleriyle bitir. Çıkış için bir topluluk planı yaz: kapalı testteki 12+ kişi, Reddit (r/puzzles, r/AndroidGaming), Türk toplulukları. |
-| 2 | Bu türde web, paylaşımın önündeki engeli kaldırıyor. | Günün bulmacasının **web sürümünü** (`gulbyte.com/<oyun>`) değerlendir. Motor saf Dart olduğu için Flutter web ile mümkün. **Karar (2026-11-28):** meydan okuma linki web'de oynanabilecek, web'de reklam yok ([karar günlüğü](README.md#karar-günlüğü)). |
+| 2 | Bu türde web, paylaşımın önündeki engeli kaldırıyor. | Günün bulmacasının **web sürümünü** (`gulbyte.com/ikizle`) değerlendir. Motor saf Dart olduğu için Flutter web ile mümkün. **Karar (2026-11-28):** meydan okuma linki web'de oynanabilecek, web'de reklam yok ([karar günlüğü](README.md#karar-günlüğü)). |
 | 3 | "Herkese aynı günlük 2048" bizi tek başına ayırmıyor. | Mağaza ve paylaşım metinlerinde **günün kuralını** ve **hamle bütçesini** öne çıkar ("Bugün: Duvarlar · 60 hamle"). Rakiplerin hiçbirinde her gün değişen kural yok. |
 | 4 | En yakın rakip 2048 League lig, doğrulama ve seri dondurucuya zaten sahip. | Takip et. Bizim farkımız günlük ritüel + ülke/arkadaş sıralaması + meydan okuma linki. Lig v1.1'de kalabilir. |
 | 5 | Türkçe günlük sayı oyunu boşluğu var. | Türkiye sıralamasını ve Türkçe metinleri ilk günden düzgün yap. Mağaza sayfasının Türkçe sürümü özenli olsun. |
