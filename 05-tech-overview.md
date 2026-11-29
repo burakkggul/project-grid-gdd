@@ -55,17 +55,18 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 - Program da her bulmacanın `rulesetVersion` değerini kontrol eder. Desteklemediği bir sürüm gelirse açık bir hatayla döner.
 
 ## 2. Depo yapısı
-İki ayrı depo var:
-- **`project-grid-gdd`** ([GitHub](https://github.com/burakkggul/project-grid-gdd)): bu doküman (GDD).
-- **`project-grid`** ([GitHub](https://github.com/burakkggul/project-grid)): kod, monorepo olarak:
+Kod 2026-11-30'dan beri ayrı GitHub repolarında (hepsi private, ana dal `master`):
 
-```
-/core               # Dart: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor)
-/flutter-app        # Flutter uygulaması
-/api                # Java + Spring Boot (Gradle)
-/api/engine         # Dart CLI: verify / generate (sunucuda), play (terminalde oyna)
-/compose            # docker-compose (api + PostgreSQL + Redis)
-```
+| Repo | İçerik |
+|---|---|
+| [`project-grid-gdd`](https://github.com/burakkggul/project-grid-gdd) | Bu doküman (GDD) |
+| [`ikizle-core`](https://github.com/burakkggul/ikizle-core) | Dart paketi `ikizle_core`: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor). Nexus `pub-hosted`'a yayınlanır. |
+| [`ikizle-api`](https://github.com/burakkggul/ikizle-api) | Java + Spring Boot (Gradle) ve `engine/` (Dart CLI: verify / generate / play). `ikizle_core`'u Nexus'tan çeker. |
+| [`ikizle-app`](https://github.com/burakkggul/ikizle-app) | Flutter uygulaması. `ikizle_core`'u Nexus'tan çeker. |
+| [`ikizle-compose`](https://github.com/burakkggul/ikizle-compose) | docker compose (api + PostgreSQL + Redis) |
+| [`jenkins-pipelines`](https://github.com/burakkggul/jenkins-pipelines) | Jenkins generic job'ları: Dart paketi yayını, Flutter derlemesi, Docker imajı |
+
+CI/CD: Jenkins (`ikizle/core`, `ikizle/api`, `ikizle/app`) master'a her gönderimde test eder; paketi Nexus `pub-hosted`'a, imajı Nexus Docker registry'sine, Android derlemelerini (APK + AAB) Nexus `apps/ikizle/<sürüm>+<derleme>/`'ye koyar. Uygulama ve sunucu aynı `ikizle_core` sürümünü kullanmalıdır; skoru etkileyen kural değişikliği yeni paket sürümü + iki tarafın birlikte güncellenmesi demektir.
 
 - `core` Flutter'a bağımlı **değildir**, yalnızca saf Dart'tır.
 - Hedef: `core` için %100'e yakın test kapsamı ve [01 §7.5](01-core-rules.md#75-referans-test-vektörleri)'teki referans vektörler.
