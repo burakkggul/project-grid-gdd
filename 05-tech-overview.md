@@ -60,11 +60,11 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 - **`project-grid`** ([GitHub](https://github.com/burakkggul/project-grid)): kod, monorepo olarak:
 
 ```
-/packages/core      # Dart: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor)
-/app                # Flutter uygulaması
-/engine             # Dart CLI: verify / generate (sunucuda), play (terminalde oyna)
-/server             # Java + Spring Boot (Gradle)
-/deploy             # docker-compose, Caddy ayarı, yedekleme betikleri
+/core               # Dart: rng, tahta, hamle, skor, kurallar, tekrar (TEK motor)
+/flutter-app        # Flutter uygulaması
+/api                # Java + Spring Boot (Gradle)
+/api/engine         # Dart CLI: verify / generate (sunucuda), play (terminalde oyna)
+/compose            # docker-compose (api + PostgreSQL + Redis)
 ```
 
 - `core` Flutter'a bağımlı **değildir**, yalnızca saf Dart'tır.
