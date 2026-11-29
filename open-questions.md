@@ -7,7 +7,7 @@ Karar verilen soru buradan silinir ve [karar günlüğüne](README.md#karar-gün
 | 7 | Gün sınırı | 00:00 UTC / yerel gece yarısı | 00:00 UTC (tek global sıralama) | M2 |
 | 8 | Ülke bilgisi kaynağı | Cihaz bölge ayarı / IP | Cihaz bölge ayarı (gizlilik dostu) | M2 |
 | 9 | Görünen ad politikası | Serbest + filtre / yalnızca hazır adlar | Serbest + filtre, varsayılan rastgele ad | M2 |
-| 11 | Zorluk botu hedef aralığı | ±%25 / daha dar | ±%25 (`v0`) | M2 |
+| 11 | Zorluk botu hedef aralığı | ±%25 / daha dar | ±%25 (`v0`, uygulandı). Bot medyanları dar dağıldığı için bant şimdilik yalnızca aykırı tahtaları eliyor; gerçek oyuncu verisi gelince referanslar ve bant yeniden ayarlanır. | Kapalı test (M4) |
 | 12 | Google ile giriş zorunlu mu? | Anonim + isteğe bağlı bağlama / zorunlu | Anonim + isteğe bağlı | M2 |
 | 13 | iOS'ta "Apple ile giriş" gerekecek mi? | Google ile giriş sunulursa Apple kuralları gereği büyük ihtimalle evet | v1.2'de kontrol edilecek | v1.2 |
 | 15 | Meydan okuma linki ve App Links için alan adı | `gulbyte.com` altında yol (ör. `gulbyte.com/ikizle/c/<id>`) / oyuna özel alan adı | `gulbyte.com` altında yol: ek alan adı gerekmiyor. `/.well-known/assetlinks.json` sitenin nginx'inde zaten servis edilebiliyor, `/c/` yolu Spring'e yönlendirilir. Bkz. [05 §6](05-tech-overview.md#6-deep-link-ve-meydan-okuma-linki). | M2 |

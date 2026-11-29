@@ -43,7 +43,7 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 |---|---|---|---|
 | **M0** | Kurulum + `core` | 1. hafta | Flutter/Android Studio kurulu. `core` paketi testleriyle hazır, CLI'dan oynanabiliyor. Referans vektörler geçiyor. |
 | **M1** ✅ | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. **Kapandı (2026-11-29):** eğlence testi geliştiricinin kendisiyle yapıldı, ayarlar `v0` değerleriyle kesinleşti. Ses ve Matomo analitiği (M3) öne alındı. |
-| **M2** | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı |
+| **M2** ✅ | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı **Kod tamam (2026-11-29):** sunucu, engine generate + zorluk botu, anonim hesap, resmî deneme, sıralama, seri, uygulamada günlük mod ve paylaşım kartı. Sunucunun evde kurulumu geliştiricide. Sıralama şimdilik PostgreSQL'den. |
 | **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki (web'de oynanabilir sayfa dahil), tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses |
 | **M4** | Kapalı test | 7–8. hafta | Play Console hesabı (✅ 2026-11-27'de açıldı), "Ikizle" marka başvurusu, imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
 | **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
