@@ -11,7 +11,7 @@ Bu bölüm GDD seviyesindedir: yönü belirler. Ayrıntılar prototipten sonra y
 
 ```
 ┌──────────────── Flutter uygulaması (Android, sonra iOS) ────────────────┐
-│  UI (widget'lar, animasyon, haptik)  ◄──►  Durum (Riverpod)  ◄──► core  │
+│  UI (widget'lar, animasyon, haptik)  ◄──►  Durum (ChangeNotifier) ◄► core  │
 │                                                              (Dart)     │
 │                          Yerel depo (devam eden oyun, ayarlar, token)   │
 └───────────┬──────────────────────────┬─────────────────────┬────────────┘
@@ -73,7 +73,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 ## 3. İstemci (Flutter)
 | Konu | Seçim (öneri) | Not |
 |---|---|---|
-| Durum yönetimi | **Riverpod** | Bloc alternatif; bkz. açık sorular |
+| Durum yönetimi | Flutter `ChangeNotifier` | Riverpod planlanmıştı, gerek çıkmadı ([karar günlüğü](README.md#karar-günlüğü)) |
 | Animasyon | Flutter'ın yerleşik animasyonları (`AnimationController`, implicit animasyonlar) + hafif parçacık sistemi | Flame büyük ihtimalle gerekmez |
 | Haptik | `HapticFeedback` + Android'de zengin titreşim için platform kanalı | Bkz. [04 §3](04-art-audio.md#3-titreşim-haptik-tasarımı) |
 | HTTP | `dio` + JWT yenileme | |

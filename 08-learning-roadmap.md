@@ -18,7 +18,7 @@ Ana kaynaklar: [dart.dev](https://dart.dev), [docs.flutter.dev](https://docs.flu
 | Widget ağacı, `StatelessWidget` / `StatefulWidget`, layout (`Row`, `Column`, `Stack`, `GridView`) | Tahtayı çizmek |
 | Jestler (`GestureDetector`, kaydırma) | Kaydırma ile hamle yapmak |
 | Animasyonlar: implicit animasyonlar, `AnimationController`, `Tween` | Kayma, pop ve belirme animasyonları |
-| State yönetimi: **Riverpod** | Motor durumunu UI'dan ayırmak |
+| State yönetimi: `ChangeNotifier` (Riverpod gerekmedi) | Motor durumunu UI'dan ayırmak |
 | Hot reload, DevTools, performans görünümü | 60 fps'te takılmadan oynatmak |
 | Release modda derlenmiş APK'yı telefona yüklemek | Arkadaşlarına prototipi denetebilmek |
 
