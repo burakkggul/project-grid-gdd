@@ -100,18 +100,19 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 | **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi. Hepsi **gulbyte.com** altında. Statik tanıtım sitesi zaten yayında (nginx, vega, Almanya). Gizlilik sayfaları sitede statik olarak durur (`/ikizle/privacy`, `/tr/ikizle/gizlilik`). Dinamik yollar (`/c/`, hesap silme talebi) nginx'ten Spring'e yönlendirilir ([açık soru #15](open-questions.md)). |
 
 ### 4.2 API taslağı (v1)
+Adres: `https://ikizler.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan adı; sağlık kontrolü `/api/health`).
 | Uç nokta | Açıklama |
 |---|---|
-| `POST /v1/auth/anonymous` | Kurulum kimliği + bütünlük token'ı → JWT |
-| `POST /v1/auth/google` | Google ID token → mevcut hesaba bağla veya o hesapla giriş yap |
-| `POST /v1/auth/refresh` | Erişim token'ını yenile |
-| `GET /v1/daily/today` | Bulmaca no, gün kuralı, kalan süre. **Seed yok.** |
-| `POST /v1/daily/{date}/start` | Resmî denemeyi başlatır ve kaydeder. Tam bulmaca tanımını **seed dahil** döner. |
-| `POST /v1/daily/{date}/submit` | Hamle dizisi → doğrulanmış skor, yüzdelik dilim, sıra |
-| `GET /v1/leaderboard/{date}?scope=global\|country\|friends` | İlk 100 + oyuncunun etrafındaki ±10 kişi |
-| `POST /v1/challenges`, `GET /v1/challenges/{id}` | Meydan okuma oluştur / getir |
-| `GET /v1/me`, `PATCH /v1/me`, `DELETE /v1/me` | Profil, ad değiştirme, **hesap ve veri silme** |
-| `GET /v1/config` | Minimum desteklenen sürüm, özellik bayrakları |
+| `POST /api/v1/auth/anonymous` | Kurulum kimliği + bütünlük token'ı → JWT |
+| `POST /api/v1/auth/google` | Google ID token → mevcut hesaba bağla veya o hesapla giriş yap |
+| `POST /api/v1/auth/refresh` | Erişim token'ını yenile |
+| `GET /api/v1/daily/today` | Bulmaca no, gün kuralı, kalan süre. **Seed yok.** |
+| `POST /api/v1/daily/{date}/start` | Resmî denemeyi başlatır ve kaydeder. Tam bulmaca tanımını **seed dahil** döner. |
+| `POST /api/v1/daily/{date}/submit` | Hamle dizisi → doğrulanmış skor, yüzdelik dilim, sıra |
+| `GET /api/v1/leaderboard/{date}?scope=global\|country\|friends` | İlk 100 + oyuncunun etrafındaki ±10 kişi |
+| `POST /api/v1/challenges`, `GET /api/v1/challenges/{id}` | Meydan okuma oluştur / getir |
+| `GET /api/v1/me`, `PATCH /api/v1/me`, `DELETE /api/v1/me` | Profil, ad değiştirme, **hesap ve veri silme** |
+| `GET /api/v1/config` | Minimum desteklenen sürüm, özellik bayrakları |
 
 ### 4.3 Altyapı (kendi sunucumuz)
 - **Kurulum:** Docker Compose ile Spring uygulaması (`engine` dosyası imajın içinde), PostgreSQL, Redis ve ters vekil (Caddy, otomatik Let's Encrypt TLS).
@@ -125,7 +126,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 ### 4.4 Veri sorumluluğu (KVKK / GDPR)
 Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki tavsiye değildir; yayından önce bir avukata danışılacak.)
 - **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Google bağlamada yalnızca Google'ın kullanıcı kimliği (`sub`) saklanır. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
-- **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /v1/me` + web sayfası).
+- **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /api/v1/me` + web sayfası).
 - **Gizlilik politikası** ve Play "Veri güvenliği" formu bu bölüme göre doldurulur.
 - **Sunucu konumu (karar 2026-11-29):** Oyuncu verisi **Türkiye'de** tutulur: kapalı testte evdeki sunucuda, canlıda Türkiye'de bir VPS'te. Böylece Türkiye'deki oyuncular için yurt dışına aktarım yok. Aşağıdaki notlar karar öncesi değerlendirme.
 - Mevcut sunucular (vega, site) **Almanya'da**.
@@ -173,4 +174,4 @@ Redis anahtarları (türetilmiş, yeniden kurulabilir): `lb:{date}:global`, `lb:
 
 ## 8. Sürümleme
 - Her bulmaca `rulesetVersion` taşır. Kural değişikliği yeni sürümdür; eski tekrarlar eski kurallarla oynatılır. `core` ve dolayısıyla `engine` bütün desteklenen sürümleri çalıştırabilir.
-- API yolları sürümlüdür (`/v1`). Uygulama `GET /v1/config`'ten minimum desteklenen sürümü alır. Eski istemciye "güncelle" ekranı gösterilir.
+- API yolları sürümlüdür (`/v1`). Uygulama `GET /api/v1/config`'ten minimum desteklenen sürümü alır. Eski istemciye "güncelle" ekranı gösterilir.
