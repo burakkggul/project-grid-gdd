@@ -138,9 +138,9 @@ Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki
 ## 5. Veri modeli (taslak, PostgreSQL)
 ```
 users            (id, display_name, country, created_at, streak, best_streak,
-                  freezes, tier, deleted_at)
+                  freezes, tier)       -- silinen hesap kalıcı silinir
 auth_identities  (user_id, provider[install|google], subject, created_at)
-refresh_tokens   (id, user_id, hash, expires_at, revoked_at)
+refresh_tokens   (hash PK, user_id, created_at, expires_at, revoked_at)
 dailies          (date PK, puzzle_no, rule,
                   puzzle jsonb /* core Puzzle.toJson, seed dahil; gizli,
                                   API'den yalnızca start ile */)
