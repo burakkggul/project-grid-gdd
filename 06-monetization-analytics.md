@@ -53,6 +53,13 @@ Meydan okuma linki web'de de oynanabiliyor ([02 §4](02-daily-and-competition.md
 | `streak_extend` / `streak_freeze_used` / `streak_lost` | uzunluk |
 | `account_link_google` | — |
 
+**Durum (M1, pratik modu):** Matomo istemcisi (`matomo_tracker`) uygulamada. Matomo event'i olarak kategori `practice`, ad modun rekor anahtarı (ör. `classic`, `stones.timed`):
+- `start`; `abandon` (değer: hamle sayısı; en az bir hamle yapılıp bitmeden bırakılan oyun); `undo`
+- oyun sonunda `complete` (skor), `max_tile`, `moves`, `seconds`, `undos`, `record` (rekor kırıldıysa), `end_reason` (ad: `<mod>.budget|stuck|time`)
+- `settings`: `sound` ve `analytics` (ad: `on`/`off`)
+
+Olaylar cihazda bekletilir, bağlantı gelince gönderilir. Ziyaretçi kimliği cihazda üretilen rastgele değerdir. Kapatma şimdilik kural menüsünde.
+
 **Veriler nereye gidiyor** (üçüncü taraf analitik servisi kullanılmaz):
 - **Matomo** (kendi sunucumuz, [05 §3](05-tech-overview.md#3-istemci-flutter)): yukarıdaki eventler, ekran görüntülemeleri ve tıklama davranışları (paylaş, meydan okuma, tutorial adımları).
 - **Oyun veritabanı** (PostgreSQL): geri dönüş oranları (D1/D7/D30), günlük tamamlama, seri ve meydan okuma dönüşümü gibi asıl KPI'lar doğrudan oyun verisinden SQL ile hesaplanır. Kendi sunucuya kurulan Matomo'da kohort ve huni raporları ücretli eklenti olduğu için asıl metrikler Matomo'ya bağımlı olmaz.
