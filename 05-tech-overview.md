@@ -146,7 +146,8 @@ dailies          (date PK, puzzle_no, rule,
                                   API'den yalnızca start ile */)
 attempts         (user_id, date, started_at, submitted_at, duration_ms,
                   moves, score, max_tile, moves_used, stones_broken,
-                  verified, flagged)       -- PK (user_id, date)
+                  finished, flagged)       -- PK (user_id, date); yalnızca
+                                           -- doğrulanmış dizi kaydedilir
 score_histograms (date, bucket, count, updated_at)
 challenges       (id, creator_id, puzzle_ref, score, moves, created_at)
 friendships      (user_id, friend_id, since, h2h_wins, h2h_losses)
