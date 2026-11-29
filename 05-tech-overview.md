@@ -11,7 +11,7 @@ Bu bölüm GDD seviyesindedir: yönü belirler. Ayrıntılar prototipten sonra y
 
 ```
 ┌──────────────── Flutter uygulaması (Android, sonra iOS) ────────────────┐
-│  UI (widget'lar, animasyon, haptik)  ◄──►  Durum (ChangeNotifier) ◄► core  │
+│  UI (widget'lar, animasyon, haptik)  ◄──►  Durum (ChangeNotifier) ◄► core│
 │                                                              (Dart)     │
 │                          Yerel depo (devam eden oyun, ayarlar, token)   │
 └───────────┬──────────────────────────┬─────────────────────┬────────────┘
