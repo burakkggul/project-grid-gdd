@@ -100,7 +100,7 @@ Dart, JVM için derlenemediği için `core` paketi Java'dan doğrudan bir sını
 | **Web sayfaları** | `/c/<id>` meydan okuma sayfası (Open Graph önizlemesiyle), `/.well-known/assetlinks.json`, gizlilik politikası, web üzerinden hesap silme talebi. Hepsi **gulbyte.com** altında. Statik tanıtım sitesi zaten yayında (nginx, vega, Almanya). Gizlilik sayfaları sitede statik olarak durur (`/ikizle/privacy`, `/tr/ikizle/gizlilik`). Dinamik yollar (`/c/`, hesap silme talebi) nginx'ten Spring'e yönlendirilir ([açık soru #15](open-questions.md)). |
 
 ### 4.2 API taslağı (v1)
-Adres: `https://ikizler.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan adı; sağlık kontrolü `/api/health`).
+Adres: `https://ikizle.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan adı; sağlık kontrolü `/api/health`).
 | Uç nokta | Açıklama |
 |---|---|
 | `POST /api/v1/auth/anonymous` | Kurulum kimliği + bütünlük token'ı → JWT |
