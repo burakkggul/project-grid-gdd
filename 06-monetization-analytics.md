@@ -110,7 +110,7 @@ Rakamlar 2026 sektör raporlarından alınan ortalamalardır ve kaynaklar birbir
 
 | Adım | Ne zaman | Bütçe | Ne yapılır | Sonraki adıma geçme şartı |
 |---|---|---|---|---|
-| 1. Kapalı test | M4 | 0 $ | 12+ testçiyle 14 gün. §5'teki KPI'lar ölçülür. | D7 ≥ %10 ve geri bildirim olumlu (§5 karar kuralı) |
+| 1. Kapalı test | M4 | 0 $ | 12+ testçiyle 14 gün (hedef 20–25). Testçiler Reddit'ten organik toplanır ([07 kritik yol](07-scope-roadmap.md#kritik-yol-notları)). §5'teki KPI'lar ölçülür. | D7 ≥ %10 ve geri bildirim olumlu (§5 karar kuralı) |
 | 2. Organik çıkış | M5 | 0 $ (emek) | Reddit (r/puzzles, r/AndroidGaming), Türk toplulukları, X. Paylaşım kartı ve web'de oynanabilen meydan okuma linki asıl büyüme motoru. Mağaza sayfası Türkçe ve İngilizce özenli. | D1 ≥ %35, D7 ≥ %15, paylaşım ≥ %5 hedeflerine yakın |
 | 3. Ölçme testi | M5 + 2–4 hafta | 100–300 $ | Ucuz pazarlarda (Türkiye, Brezilya) bir hafta reklam. Amaç büyümek değil: gerçek CPI'ı ve yabancı oyuncuların tutunmasını ölçmek. | Ücretli gelen oyuncuların D7'si organiklere yakın ve tahmini LTV, CPI'ın en az yarısı |
 | 4. Büyütme | v1.1 sonrası | Verilere göre | Gelir modeli çalışıyorsa, LTV > CPI olan pazarlarda kademeli artış. | — |
