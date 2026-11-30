@@ -98,12 +98,13 @@ Ayarlar ekranında bulunanlar:
 - Hareketi azalt: açık / kapalı (varsayılanı sistem ayarından gelir)
 
 ## 5. Tutorial (ilk açılış)
-Metin okutmak yerine oynatarak öğretir. 3 oynanır adım, 3×3 mini tahtada (gerçek motor ve tahta görünümüyle):
-1. "Kaydır": tek bir 2'yi herhangi bir yöne kaydır.
-2. "Eşleri birleştir": iki 2'yi birleştir, 4 olsun.
-3. "Kombo yap": iki çifti (4-4, 2-2) tek hamlede birleştir.
+Metin okutmak yerine oynatarak öğretir. 3×3 mini tahtalarda (gerçek motor ve tahta görünümüyle), tahtanın üstünde karenin üzerine basıp iz bırakarak kayan bir parmak hangi hamlenin yapılacağını gösterir:
+1. TEMEL: "Kaydır" (tek 2'yi herhangi bir yöne), "Eşleri birleştir" (2+2), "Kombo yap" (4-4 ve 2-2 tek hamlede).
+2. GÜNÜN KURALI: Duvarlar (önce aşağı, sonra birleştir), Çarpan (×2 işaretli kareyi birleştir), Taşlar (yanında iki birleşmeyle kır), Joker (★ ile 4'ü birleştir).
+3. "Hamlelerin sınırlı": bütçe, yeni kare ve SIRADAKİ kutusu, oyun sonu.
+4. "Modlar": günün bulmacası, pratik, süreli, büyük tahta, karışık.
 
-Adımın hedefi tutunca "Harika!" yazar ve sonraki adıma geçilir. Hedef tutmayan bir hamleden sonra "Baştan" düğmesi çıkar. Ardından tek ekranlık özet gelir: hamle bütçesi (geçersiz kaydırma sayılmaz), her hamleden sonra yeni kare ve SIRADAKİ kutusu, oyun sonu ve hedef, "Her gün herkese aynı bulmaca. Tek resmî deneme." "Başla" ile ana ekrana gidilir. Öğretici her an "Geç" ile atlanabilir ve Ayarlar > "Nasıl oynanır"dan tekrar açılır. Analitik: `tutorial` kategorisinde `start`, `step`, `complete`, `skip`. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
+Adımın hedefi tutunca "Harika!" rozeti yaylanarak çıkar ve sonraki adıma geçilir. Hedef tutmayan bir hamleden sonra "Baştan" düğmesi çıkar. Öğretici her an "Geç" ile atlanabilir ve Ayarlar > "Nasıl oynanır"dan tekrar açılır. Hareket azaltma açıksa parmak yolun ortasında sabit durur. Analitik: `tutorial` kategorisinde `start`, `step`, `complete`, `skip`. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
 
 ## 6. Erişilebilirlik
 - **Renk körlüğü:** Kareler yalnızca renkle ayırt edilmez. Sayı her zaman görünür, ayrıca her değer seviyesinin kendine ait bir köşe deseni vardır. Palet deuteranopia ve protanopia için test edilir.
