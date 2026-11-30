@@ -98,12 +98,12 @@ Ayarlar ekranında bulunanlar:
 - Hareketi azalt: açık / kapalı (varsayılanı sistem ayarından gelir)
 
 ## 5. Tutorial (ilk açılış)
-Metin okutmak yerine oynatarak öğretir. 3 adım, 3×3 mini tahtada:
-1. "Kaydır": tek bir 2'yi sağa kaydır.
-2. "Birleştir": iki 2'yi birleştir, 4 olsun.
-3. "Hamlelerin sınırlı": 5 hamlelik mini bir görevle bütçe ve kombo kavramı.
+Metin okutmak yerine oynatarak öğretir. 3 oynanır adım, 3×3 mini tahtada (gerçek motor ve tahta görünümüyle):
+1. "Kaydır": tek bir 2'yi herhangi bir yöne kaydır.
+2. "Eşleri birleştir": iki 2'yi birleştir, 4 olsun.
+3. "Kombo yap": iki çifti (4-4, 2-2) tek hamlede birleştir.
 
-Ardından tek ekranlık bir açıklama gelir: "Her gün herkese aynı bulmaca. Tek resmî deneme." Sonra oyuncu doğrudan günün bulmacasına gider. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
+Adımın hedefi tutunca "Harika!" yazar ve sonraki adıma geçilir. Hedef tutmayan bir hamleden sonra "Baştan" düğmesi çıkar. Ardından tek ekranlık özet gelir: hamle bütçesi (geçersiz kaydırma sayılmaz), her hamleden sonra yeni kare ve SIRADAKİ kutusu, oyun sonu ve hedef, "Her gün herkese aynı bulmaca. Tek resmî deneme." "Başla" ile ana ekrana gidilir. Öğretici her an "Geç" ile atlanabilir ve Ayarlar > "Nasıl oynanır"dan tekrar açılır. Analitik: `tutorial` kategorisinde `start`, `step`, `complete`, `skip`. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
 
 ## 6. Erişilebilirlik
 - **Renk körlüğü:** Kareler yalnızca renkle ayırt edilmez. Sayı her zaman görünür, ayrıca her değer seviyesinin kendine ait bir köşe deseni vardır. Palet deuteranopia ve protanopia için test edilir.
