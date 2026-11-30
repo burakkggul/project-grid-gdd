@@ -59,6 +59,9 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 - **Marka tescili (M4 öncesi):** "Ikizle" için TÜRKPATENT'e sınıf 9 (oyun yazılımı) ve 41 (çevrim içi oyun hizmetleri) başvurusu, kapalı test başlamadan yapılır. Önce TÜRKPATENT'in kendi aramasında (e-Devlet) son başvurular kontrol edilir, çünkü TMview yayınlanmamış başvuruları göstermiyor. AB tescili (EUIPO) yurt dışında büyüme görülürse sonra değerlendirilir.
 - **Play Console:** ✅ Kişisel hesap "GulByte" açıldı ve doğrulandı. Adım adım süreç ve kontrol listesi kod deposunda: `docs/play-console-kurulum.md`.
 - **Sunucu:** staging ortamı M2'nin başında hazır olmalı. Kapalı test (M4) staging'e değil, evdeki sunucudaki beta ortamına bağlanır; canlıda (M5) bu ortam Türkiye'deki VPS'e taşınır. Sunucu kurulumu ve işletimi geliştiricide.
+- **Canlıya çıkmadan önce beta ayarlarını geri al (M5):** Beta deploy'u (`ikizle-api` Jenkinsfile, `EXTRA_ENV`) iki kuralı değiştiriyor; canlı ortamda ikisi de olmamalı:
+  - `IKIZLE_LEADERBOARD_NEW_ACCOUNT_HIDDEN=0s`: betada herkes yeni hesap olduğu için yeni hesap gizleme kapalı. Canlıda varsayılan 3 gün geçerli olmalı (02 §9).
+  - `IKIZLE_DAILY_EPOCH=2026-11-30`: beta bulmaca numaraları buna göre. Canlıda 1 numaralı bulmacanın günü çıkış günü olarak ayrıca belirlenir; canlı veritabanı sıfırdan kurulur (`dailies.puzzle_no` tekil, epoch sonradan değişirse sunucu açılmaz).
 - **Sunucu konumu:** ✅ Türkiye (karar 2026-11-29): beta evde, canlı Türkiye'de VPS ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)). Yurt dışı aktarım bildirimi gerekmiyor.
 
 ## 4. Riskler
