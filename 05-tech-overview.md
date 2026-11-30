@@ -22,7 +22,7 @@ Bu bölüm GDD seviyesindedir: yönü belirler. Ayrıntılar prototipten sonra y
 └───────────┬──────────────────────┘
 ┌───────────▼──────────────────────────────────────────┐
 │ Spring Boot konteyneri (Java)                        │
-│  · Kimlik (anonim + Google), JWT                     │
+│  · Kimlik (anonim + Play Games), JWT                 │
 │  · Günlük bulmaca API'si, sıralama, meydan okuma     │
 │  · Zamanlanmış işler (@Scheduled)                    │
 │  · Web: /c/<id>, assetlinks, gizlilik, hesap silme   │
@@ -81,7 +81,7 @@ CI/CD: Jenkins (`ikizle/core`, `ikizle/api`, `ikizle/app`) master'a her gönderi
 | Yerel depolama | `shared_preferences` + JSON; token'lar için `flutter_secure_storage` | Devam eden oyun = bulmaca tanımı + hamle dizisi |
 | Yerelleştirme | `flutter_localizations` + ARB | TR + EN |
 | Paylaşım | `share_plus` | |
-| Google ile giriş | Android Credential Manager (Flutter eklentisiyle) | Sunucu ID token'ı doğrular |
+| Play Games sessiz giriş | Play Games Services v2 (Flutter `games_services`) | Uygulama sunucu erişim kodunu (server auth code) alır, sunucu Google'da takas edip oyuncu kimliğini öğrenir |
 | Çökme raporu | `sentry_flutter` → **kendi GlitchTip** sunucumuz | GlitchTip Sentry uyumlu. Kişisel veri gönderilmez. |
 | Analitik | **Matomo** (ör. `matomo_tracker` paketi) → kendi Matomo sunucumuz | Bkz. [06 §5](06-monetization-analytics.md#5-analitik) |
 
@@ -90,7 +90,7 @@ CI/CD: Jenkins (`ikizle/core`, `ikizle/api`, `ikizle/app`) master'a her gönderi
 ### 4.1 Bileşenler
 | Bileşen | Görev |
 |---|---|
-| **Kimlik** | İlk açılışta **anonim hesap**: uygulama bir kurulum kimliği üretir, sunucu kendi JWT'sini (erişim + yenileme) verir. İsteğe bağlı **Google ile bağlama**: istemci Google ID token'ını gönderir, sunucu Google'ın açık anahtarlarıyla doğrular ve hesaba bağlar. Spring Security (OAuth2 resource server, kendi JWT'lerimiz). |
+| **Kimlik** | İlk açılışta **anonim hesap**: uygulama bir kurulum kimliği üretir, sunucu kendi JWT'sini (erişim + yenileme) verir. Android'de **Play Games Services v2 sessiz giriş**: oyuncu bir şeye dokunmadan Play Games hesabıyla girmiş olur; uygulama sunucu erişim kodunu gönderir, sunucu bunu Google'ın OAuth uç noktasında web istemcisinin kimliğiyle takas eder ve `games/v1/players/me`'den oyuncu kimliğini (`playerId`) alır. Kimlik o hesaba önceden bağlıysa o hesaba girer (telefon değişimi, yeniden kurulum), değilse mevcut anonim hesaba bağlanır. PGS'e giriş yapılamazsa (profil yok, reddedildi) oyun anonim hesapla devam eder. iOS'ta Apple ile giriş (v1.2). Spring Security (OAuth2 resource server, kendi JWT'lerimiz). |
 | **Günlük bulmaca API'si** | Günün meta bilgisi, resmî denemeyi başlatma, gönderim (bkz. §4.2) |
 | **Doğrulama** | Gönderilen hamle dizisini `engine verify` ile tekrar oynatır (§1). Skoru sunucu hesaplar ve yazar. |
 | **Sıralama** | **PostgreSQL** skorların tek doğru kaynağıdır. **Redis** sıralı kümeleri (sorted set) hızlı sıra, ilk 100 ve "etrafındaki ±10" sorguları için kullanılır. Redis'teki her şey PostgreSQL'den yeniden kurulabilir: Redis çökerse veri kaybolmaz, sadece yeniden doldurulur. Yüzdelik dilim için 5 dakikada bir güncellenen skor dağılımı tutulur. |
@@ -105,7 +105,7 @@ Adres: `https://ikizle.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan 
 | Uç nokta | Açıklama |
 |---|---|
 | `POST /api/v1/auth/anonymous` | Kurulum kimliği + bütünlük token'ı → JWT |
-| `POST /api/v1/auth/google` | Google ID token → mevcut hesaba bağla veya o hesapla giriş yap |
+| `POST /api/v1/auth/play-games` | PGS sunucu erişim kodu → oyuncu kimliği; o kimliğin hesabıyla giriş yap ya da mevcut anonim hesaba bağla |
 | `POST /api/v1/auth/refresh` | Erişim token'ını yenile |
 | `GET /api/v1/daily/today` | Bulmaca no, gün kuralı, kalan süre. **Seed yok.** |
 | `POST /api/v1/daily/{date}/start` | Resmî denemeyi başlatır ve kaydeder. Tam bulmaca tanımını **seed dahil** döner. |
@@ -122,11 +122,11 @@ Adres: `https://ikizle.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan 
 - **İzleme:** Spring Actuator + Prometheus/Grafana veya basit bir uptime kontrolü. Disk ve sertifika süresi uyarıları.
 - **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. **Kapalı test (M4) geliştiricinin evdeki sunucusunda** çalışır. **Canlı (M5) Türkiye'de bir VPS'e** taşınır: aynı Compose dosyası, `pg_dump` ile veri ve DNS değişikliği. Betadaki hesaplar ve seriler canlıya taşınır.
 - **Adres:** Uygulama sunucuya IP ile değil alan adıyla bağlanır (ör. `api.gulbyte.com`). Evden VPS'e geçişte uygulama güncellemesi gerekmez.
-- **Gizli bilgiler:** JWT imza anahtarı, veritabanı şifresi ve Google servis hesabı ortam değişkeni veya dosya olarak tutulur, depoya **asla** girmez.
+- **Gizli bilgiler:** JWT imza anahtarı, veritabanı şifresi ve PGS web istemcisinin gizli anahtarı (client secret), Google servis hesabı ortam değişkeni veya dosya olarak tutulur, depoya **asla** girmez.
 
 ### 4.4 Veri sorumluluğu (KVKK / GDPR)
 Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki tavsiye değildir; yayından önce bir avukata danışılacak.)
-- **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Google bağlamada yalnızca Google'ın kullanıcı kimliği (`sub`) saklanır. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
+- **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Play Games'te yalnızca oyuncu kimliği (`playerId`) saklanır; görünen ad ve avatar alınmaz. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
 - **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /api/v1/me` + web sayfası).
 - **Gizlilik politikası** ve Play "Veri güvenliği" formu bu bölüme göre doldurulur.
 - **Sunucu konumu (karar 2026-11-29):** Oyuncu verisi **Türkiye'de** tutulur: kapalı testte evdeki sunucuda, canlıda Türkiye'de bir VPS'te. Böylece Türkiye'deki oyuncular için yurt dışına aktarım yok. Aşağıdaki notlar karar öncesi değerlendirme.
@@ -142,7 +142,7 @@ Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki
 users            (id, display_name, country, created_at, tier)
                                        -- silinen hesap kalıcı silinir; seri
                                        -- attempts'tan hesaplanır
-auth_identities  (user_id, provider[install|google], subject, created_at)
+auth_identities  (user_id, provider[install|play_games], subject, created_at)
 refresh_tokens   (hash PK, user_id, created_at, expires_at, revoked_at)
 dailies          (date PK, puzzle_no, rule,
                   puzzle jsonb /* core Puzzle.toJson, seed dahil; gizli,

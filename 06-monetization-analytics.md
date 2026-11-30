@@ -51,7 +51,7 @@ Meydan okuma linki web'de de oynanabiliyor ([02 §4](02-daily-and-competition.md
 | `challenge_create` / `challenge_open` / `challenge_complete` | kaynak, yüklemeden mi geldi |
 | `leaderboard_view` | tür (global / ülke / arkadaş) |
 | `streak_extend` / `streak_freeze_used` / `streak_lost` | uzunluk |
-| `account_link_google` | — |
+| `account_link_play_games` | sonuç (bağlandı / mevcut hesaba geçti / başarısız) |
 
 **Durum (M1, pratik modu):** Matomo istemcisi (`matomo_tracker`) uygulamada. Matomo event'i olarak kategori `practice`, ad modun rekor anahtarı (ör. `classic`, `stones.timed`):
 - `start`; `abandon` (değer: hamle sayısı; en az bir hamle yapılıp bitmeden bırakılan oyun); `undo`

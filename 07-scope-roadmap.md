@@ -20,7 +20,7 @@ Her özellik ilgili GDD bölümüne bağlıdır. Bu listede olmayan hiçbir şey
 | 13 | Animasyon, titreşim, ses efektleri | [03 §4](03-ux-ui.md#4-geri-bildirim-ve-titreşim-haptics), [04](04-art-audio.md) |
 | 14 | Açık/koyu tema, renk körlüğü dostu palet | [04 §1](04-art-audio.md#1-görsel-yön), [03 §6](03-ux-ui.md#6-erişilebilirlik) |
 | 15 | TR + EN yerelleştirme | [03 §7](03-ux-ui.md#7-yerelleştirme) |
-| 16 | Anonim hesap + Google bağlama (kendi JWT'lerimiz) | [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
+| 16 | Anonim hesap + Android'de Play Games Services sessiz giriş (kendi JWT'lerimiz) | [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
 | 17 | Analitik (kendi Matomo'muz) + çökme raporu (kendi GlitchTip'imiz) | [06 §5](06-monetization-analytics.md#5-analitik) |
 | 18 | Hesap ve veri silme (uygulama içi + web), gizlilik politikası | [05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr) |
 | 19 | Java + Spring Boot backend, PostgreSQL + Redis, staging + prod ortamı kendi sunucumuzda | [05 §4](05-tech-overview.md#4-backend-java--spring-boot-kendi-sunucumuz) |
@@ -44,7 +44,7 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 | **M0** | Kurulum + `core` | 1. hafta | Flutter/Android Studio kurulu. `core` paketi testleriyle hazır, CLI'dan oynanabiliyor. Referans vektörler geçiyor. |
 | **M1** ✅ | Oynanabilir prototip | 2–3. hafta | Telefonda pratik modu, jestler, animasyonlar. **Eğlence testi:** 5+ kişi oynadı. Hamle bütçesi ve skor ayarlandı, kararlar karar günlüğünde. **Kapandı (2026-11-29):** eğlence testi geliştiricinin kendisiyle yapıldı, ayarlar `v0` değerleriyle kesinleşti. Ses ve Matomo analitiği (M3) öne alındı. |
 | **M2** ✅ | Günlük mod + online | 4–5. hafta | Java + Spring Boot backend (kendi sunucumuzda, staging ortamı), PostgreSQL + Redis, `engine` programıyla doğrulama, bulmaca üretici, sıralamalar, seri, paylaşım kartı **Kod tamam (2026-11-29):** sunucu, engine generate + zorluk botu, anonim hesap, resmî deneme, sıralama, seri, uygulamada günlük mod ve paylaşım kartı. Sunucunun evde kurulumu geliştiricide. Sıralama şimdilik PostgreSQL'den. |
-| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki (web'de oynanabilir sayfa dahil), tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses, **Google ile bağlama** (anonim hesap Google hesabına bağlanır; telefon değişince ya da yeniden kurulumda sıralama ve seri geri gelir, kapalı testten önce şart) |
+| **M3** | Sosyal + cila | 6. hafta | Meydan okuma linki (web'de oynanabilir sayfa dahil), tutorial, TR/EN, Matomo analitiği, GlitchTip çökme raporu, efektler + zengin haptik, ses, **Play Games sessiz giriş** (anonim hesap oyuncunun Play Games kimliğine kendiliğinden bağlanır; telefon değişince ya da yeniden kurulumda sıralama ve seri geri gelir, kapalı testten önce şart) |
 | **M4** | Kapalı test | 7–8. hafta | Play Console hesabı (✅ 2026-11-27'de açıldı), "Ikizle" marka başvurusu, imzalı AAB, mağaza sayfası, **en az 12 testçi ile 14 gün kapalı test**. KPI'lar ölçüldü. |
 | **M5** | Production yayını | 9. hafta civarı | Play Store'da yayında |
 | v1.1 | Lig, tekrar, arşiv, kozmetik | +4–6 hafta | KPI'lara göre önceliklendirilir |
