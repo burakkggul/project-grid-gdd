@@ -152,7 +152,11 @@ attempts         (user_id, date, started_at, submitted_at, duration_ms,
                   finished, flagged)       -- PK (user_id, date); yalnızca
                                            -- doğrulanmış dizi kaydedilir
 score_histograms (date, bucket, count, updated_at)
-challenges       (id, creator_id, puzzle_ref, score, moves, created_at)
+challenges       (id, creator_id, daily_date /* pratikse null */, rule,
+                  puzzle jsonb, moves, score, max_tile, moves_used,
+                  created_at)
+challenge_results (challenge_id, user_id, moves, score, max_tile,
+                  moves_used, created_at)  -- PK (challenge_id, user_id)
 friendships      (user_id, friend_id, since, h2h_wins, h2h_losses)
 ```
 
@@ -160,9 +164,10 @@ Redis anahtarları (türetilmiş, yeniden kurulabilir): `lb:{date}:global`, `lb:
 
 ## 6. Deep link ve meydan okuma linki
 - Firebase Dynamic Links Ağustos 2025'te kapatıldı, **kullanılmayacak**.
-- Kendi alan adımız (**gulbyte.com**) + **Android App Links**. `/.well-known/assetlinks.json` sitenin nginx'inden statik olarak servis edilebilir, sitede bunun için hazır bir `location` var. iOS'a geçince **Universal Links** eklenecek.
-- **Uygulama yüklü değilse:** `/c/<id>` sayfası bulmacayı tarayıcıda oynatır (teknoloji [açık soru #18](open-questions.md)). Sayfadaki "Uygulamayı yükle" düğmesi, `referrer` parametresinde meydan okuma ID'si olan bir Play Store linkidir. Uygulama ilk açılışta bu ID'yi **Play Install Referrer API** ile okuyup meydan okumayı açar.
-- Aynı sayfa paylaşım önizlemesi (Open Graph) için skor kartını da gösterir.
+- Link: **`https://ikizle.gulbyte.com/c/<id>`** (uygulamanın kendi alt alan adı, [karar günlüğü](README.md#karar-günlüğü)). `<id>` 8 karakter, karışan harfler (0/O, 1/l/I) yok. **Android App Links:** `/.well-known/assetlinks.json` ve `/c/<id>` Spring'den servis edilir; ters vekil bu iki yolu da sunucuya geçirmeli. assetlinks'teki imza parmak izleri `IKIZLE_APP_SHA256` ortam değişkeninden gelir (Play App Signing anahtarı, Play dışı APK için yükleme anahtarı); boşsa dosya 404 döner ve linkler tarayıcıda açılır. iOS'a geçince **Universal Links** eklenecek.
+- **Uygulama yüklü değilse:** `/c/<id>` sayfası şimdilik önizleme: gönderenin adı, skoru, kural, "Google Play'den yükle" ve "Uygulamada aç" (Chrome `intent://`, uygulama yoksa Play Store'a düşer). Tarayıcıda oynama sonraki adım ([açık soru #18](open-questions.md)). "Google Play'den yükle" linkinin `referrer` parametresinde meydan okuma ID'si var (`challenge=<id>`); uygulama ilk açılışta bunu **Play Install Referrer API** ile bir kez okuyup meydan okumayı açar.
+- Aynı sayfa paylaşım önizlemesi (Open Graph) için başlıkta gönderenin skorunu taşır ("Ayşe 2.340 puan yaptı. Geçebilir misin?"). Görsel kart (og:image) v1.1'de.
+- **Kurallar:** Meydan okuma, gönderenin bitirdiği günlük (resmî deneme) ya da pratik (seed + kural; süreli mod hariç, süreyi sunucu doğrulayamaz) oyundur; skoru sunucu `engine verify` ile hesaplar. Alıcı başına tek sonuç (ilk oyun). Bugünün günlük bulmacasında alıcının resmî denemesi sayılır, bulmaca ona meydan okumadan verilmez. Gönderenin hamleleri alıcı oynadıktan sonra API'de görünür (tekrar izleme v1.1). İki oyuncunun bütün meydan okumaları karşılaşma kaydını verir ("Ayşe ile 3–1").
 
 ## 7. Çevrimdışı davranış
 | Durum | Davranış |
