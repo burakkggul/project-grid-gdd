@@ -97,14 +97,14 @@ Ayarlar ekranında bulunanlar:
 - Hamle tıkı: açık / kapalı (her geçerli hamledeki hafif titreşim)
 - Hareketi azalt: açık / kapalı (varsayılanı sistem ayarından gelir)
 
-## 5. Tutorial (ilk açılış)
-Metin okutmak yerine oynatarak öğretir. 3×3 mini tahtalarda (gerçek motor ve tahta görünümüyle), tahtanın üstünde karenin üzerine basıp iz bırakarak kayan bir parmak hangi hamlenin yapılacağını gösterir:
-1. TEMEL: "Kaydır" (tek 2'yi herhangi bir yöne), "Eşleri birleştir" (2+2), "Kombo yap" (4-4 ve 2-2 tek hamlede).
-2. GÜNÜN KURALI: Duvarlar (önce aşağı, sonra birleştir), Çarpan (×2 işaretli kareyi birleştir), Taşlar (yanında iki birleşmeyle kır), Joker (★ ile 4'ü birleştir).
-3. "Hamlelerin sınırlı": bütçe, yeni kare ve SIRADAKİ kutusu, oyun sonu.
-4. "Modlar": günün bulmacası, pratik, süreli, büyük tahta, karışık.
+## 5. Tutorial
+Metin okutmak yerine oynatarak öğretir. Dersler 3×3 mini tahtalarda oynanır; gerçek motor ve tahta görünümü kullanılır. Bir parmak, tahtanın en boş satırında ya da sütununda iz bırakarak kayar ve hangi hamlenin yapılacağını gösterir. Böylece kaydırmanın karenin üstünde olması gerekmediği de görülür. Öğretici üç yerde açılır:
 
-Adımın hedefi tutunca "Harika!" rozeti yaylanarak çıkar ve sonraki adıma geçilir. Hedef tutmayan bir hamleden sonra "Baştan" düğmesi çıkar. Öğretici her an "Geç" ile atlanabilir ve Ayarlar > "Nasıl oynanır"dan tekrar açılır. Hareket azaltma açıksa parmak yolun ortasında sabit durur. Analitik: `tutorial` kategorisinde `start`, `step`, `complete`, `skip`. Günün kuralları ilk karşılaşıldıkları gün 1 ekranlık açıklamayla tanıtılır.
+- **İlk açılış (yalnızca temeller):** "Kaydır" (tek 2'yi herhangi bir yöne), "Eşleri birleştir" (2+2), "Kombo yap" (4-4 ve 2-2 tek hamlede), sonra "Hamlelerin sınırlı" (bütçe, yeni kare ve SIRADAKİ kutusu, oyun sonu). "BAŞLA" ile ana ekrana geçilir.
+- **Bir kural ya da mod ilk kez açılınca:** Günün bulmacası başlatılırken ya da pratikte kural seçilince, henüz görülmemiş tanıtımlar oyundan önce gösterilir. Önce mod sayfaları gelir: Süreli, Büyük tahta, Karışık ("YENİ MOD"). Ardından oyundaki kuralların dersleri oynanır ("YENİ KURAL"): Duvarlar (önce aşağı, sonra birleştir), Çarpan (×2 işaretli kareyi birleştir), Taşlar (yanında iki birleşmeyle kır), Joker (★ ile 4'ü birleştir). Karışıkta oyundaki iki kuralın görülmemiş olanları anlatılır. Bitirilen ya da geçilen tanıtım bir daha çıkmaz (`tutorial.seen`). Süreli modda saat ilk hamlede başladığı için tanıtım süreden yemez.
+- **Ayarlar > "Nasıl oynanır":** Hepsi sırayla anlatılır: temeller, dört kural, hamle bütçesi, "Modlar" (günün bulmacası, pratik, süreli, büyük tahta, karışık). Bitirilince bütün tanıtımlar görülmüş sayılır.
+
+Adımın hedefi tutunca "Harika!" rozeti yaylanarak çıkar ve sonraki adıma geçilir. Hedef tutmayan bir hamleden sonra "Baştan" düğmesi çıkar. Her an "Geç" ile atlanabilir. Hareket azaltma açıksa parmak yolun ortasında sabit durur. Analitik: `tutorial` kategorisinde `start` (ad: `basics`, `intro`, `all`), `step`, `complete`, `skip`.
 
 ## 6. Erişilebilirlik
 - **Renk körlüğü:** Kareler yalnızca renkle ayırt edilmez. Sayı her zaman görünür, ayrıca her değer seviyesinin kendine ait bir köşe deseni vardır. Palet deuteranopia ve protanopia için test edilir.
