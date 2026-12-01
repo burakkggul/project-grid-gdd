@@ -82,7 +82,7 @@ CI/CD: Jenkins (`ikizle/core`, `ikizle/api`, `ikizle/app`) master'a her gönderi
 | Yerelleştirme | `flutter_localizations` + ARB | TR + EN |
 | Paylaşım | `share_plus` | |
 | Play Games sessiz giriş | Play Games Services v2 (Flutter `games_services`) | Uygulama sunucu erişim kodunu (server auth code) alır, sunucu Google'da takas edip oyuncu kimliğini öğrenir |
-| Çökme raporu | `sentry_flutter` → **kendi GlitchTip** sunucumuz | GlitchTip Sentry uyumlu. Kişisel veri gönderilmez. |
+| Çökme raporu | `sentry_flutter` → **kendi GlitchTip** sunucumuz (`https://errors.gulbyte.com`, proje `ikizle-app`) | GlitchTip Sentry uyumlu. Kişisel veri gönderilmez (`sendDefaultPii` kapalı, ekran görüntüsü yok), performans izleme ve oturum takibi kapalı, debug derlemede kapalı. DSN `--dart-define=SENTRY_DSN`, ortam `SENTRY_ENVIRONMENT` (varsayılan `beta`). |
 | Analitik | **Matomo** (ör. `matomo_tracker` paketi) → kendi Matomo sunucumuz | Bkz. [06 §5](06-monetization-analytics.md#5-analitik) |
 
 ## 4. Backend (Java + Spring Boot, kendi sunucumuz)
@@ -117,7 +117,7 @@ Adres: `https://ikizle.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan 
 
 ### 4.3 Altyapı (kendi sunucumuz)
 - **Kurulum:** Docker Compose ile Spring uygulaması (`engine` dosyası imajın içinde), PostgreSQL, Redis ve ters vekil (Caddy, otomatik Let's Encrypt TLS).
-- **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucularımızda. Matomo zaten kurulu ve **Türkiye'de** (`ua.burakgul.com.tr`). gulbyte.com sitesi site ID 2 olarak, log analytics ile bağlı. Oyun için ayrı bir site ID açılacak.
+- **Yan servisler:** GlitchTip (çökme raporları) ve Matomo (analitik). Kendi sunucularımızda. GlitchTip `https://errors.gulbyte.com` (repo `glitchtip-compose`: GlitchTip 6 + PostgreSQL + Valkey; vega'daki nginx ters vekil, kayıt kapalı, hata kayıtları 90 gün sonra silinir, e-posta `burakgul.com.tr` mail sunucusundan). Projeler: `ikizle-app` (Flutter) ve `ikizle-api` (Spring, `sentry-spring-boot-4-starter`; 4xx hataları gönderilmez, ERROR logları gider; DSN `SENTRY_DSN` ortam değişkeninde). Matomo zaten kurulu ve **Türkiye'de** (`ua.burakgul.com.tr`). gulbyte.com sitesi site ID 2 olarak, log analytics ile bağlı. Oyun için ayrı bir site ID açılacak.
 - **Yedekleme:** Günlük `pg_dump`, şifrelenmiş ve sunucu dışı bir yere kopyalanır. Geri yükleme ayda bir denenir. Redis yedeklenmez, PostgreSQL'den yeniden kurulur.
 - **İzleme:** Spring Actuator + Prometheus/Grafana veya basit bir uptime kontrolü. Disk ve sertifika süresi uyarıları.
 - **Ortamlar:** `staging` (geliştirme ve testler için) ve `prod`. **Kapalı test (M4) geliştiricinin evdeki sunucusunda** çalışır. **Canlı (M5) Türkiye'de bir VPS'e** taşınır: aynı Compose dosyası, `pg_dump` ile veri ve DNS değişikliği. Betadaki hesaplar ve seriler canlıya taşınır.

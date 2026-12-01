@@ -62,6 +62,7 @@ Süreler tek kişi, yarı zamanlı değil odaklı çalışma ve mobilde yeni bir
 - **Canlıya çıkmadan önce beta ayarlarını geri al (M5):** Beta deploy'u (`ikizle-api` Jenkinsfile, `EXTRA_ENV`) iki kuralı değiştiriyor; canlı ortamda ikisi de olmamalı:
   - `IKIZLE_LEADERBOARD_NEW_ACCOUNT_HIDDEN=0s`: betada herkes yeni hesap olduğu için yeni hesap gizleme kapalı. Canlıda varsayılan 3 gün geçerli olmalı (02 §9).
   - `IKIZLE_DAILY_EPOCH=2026-11-30`: beta bulmaca numaraları buna göre. Canlıda 1 numaralı bulmacanın günü çıkış günü olarak ayrıca belirlenir; canlı veritabanı sıfırdan kurulur (`dailies.puzzle_no` tekil, epoch sonradan değişirse sunucu açılmaz).
+  - `SENTRY_ENVIRONMENT=beta` (sunucu, Jenkinsfile) ve uygulamanın varsayılanı `beta`: canlıda sunucuda `production`, uygulama derlemesinde `--dart-define=SENTRY_ENVIRONMENT=production`. `SENTRY_DSN` ve `IKIZLE_APP_SHA256` kalır.
 - **Sunucu konumu:** ✅ Türkiye (karar 2026-11-29): beta evde, canlı Türkiye'de VPS ([05 §4.4](05-tech-overview.md#44-veri-sorumluluğu-kvkk--gdpr)). Yurt dışı aktarım bildirimi gerekmiyor.
 
 ## 4. Riskler
