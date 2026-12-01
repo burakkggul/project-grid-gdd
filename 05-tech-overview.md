@@ -127,7 +127,10 @@ Adres: `https://ikizle.gulbyte.com/api/v1/...` (her uygulamanın kendi alt alan 
 ### 4.4 Veri sorumluluğu (KVKK / GDPR)
 Verileri kendimiz tuttuğumuz için **veri sorumlusu** biziz. (Bu bölüm hukuki tavsiye değildir; yayından önce bir avukata danışılacak.)
 - **Veri minimizasyonu:** E-posta ya da gerçek ad istenmez. Play Games'te yalnızca oyuncu kimliği (`playerId`) saklanır; görünen ad ve avatar alınmaz. Matomo'da IP anonimleştirme açık olur, kullanıcı kimliği gönderilmez.
-- **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli (`DELETE /api/v1/me` + web sayfası).
+- **Hesap silme:** Play Store kuralı gereği hesap oluşturan uygulamalar hem uygulama içinden hem web üzerinden hesap silmeye izin vermeli.
+  - **Uygulama içi:** Ayarlar > Hesap > "Hesabı sil", onaydan sonra `DELETE /api/v1/me`. Hesap ve bağlı bütün satırlar (denemeler, meydan okumalar ve sonuçları, Play Games kimliği, token'lar) kalıcı silinir (`ON DELETE CASCADE`). Cihazdaki kimlik ve günün kaydı da silinir; oyun yeni, boş bir hesapla sürer. Pratik rekorları hesaba bağlı değil, cihazda kalır.
+  - **Web:** `https://ikizle.gulbyte.com/delete-account` (dil tarayıcıdan, `?hl=en|tr`; `/hesap-silme` Türkçe). Play Console'daki "Hesap silme URL'si" bu. Hesaplar anonim olduğu için web'de kimlik doğrulanamaz: sayfa uygulama içi silmeyi, Play Games bağlıysa yeniden kurup silmeyi, olmazsa **hesap kodunu** `support@gulbyte.com`'a göndermeyi anlatır; istek en geç 30 gün içinde (KVKK süresi) elle yerine getirilir.
+  - **Hesap kodu:** hesap kimliğinin (UUID) tire olmadan ilk 8 karakteri, büyük harfle; Ayarlar'da "Hesabı sil"in altında görünür, uzun basınca kopyalanır. Gizli değil. Elle silmede hesap şöyle bulunur, görünen adla da karşılaştırılır: `SELECT id, display_name FROM users WHERE replace(id::text, '-', '') ILIKE '<kod>%';` sonra `DELETE FROM users WHERE id = '<id>';`
 - **Gizlilik politikası** ve Play "Veri güvenliği" formu bu bölüme göre doldurulur.
 - **Sunucu konumu (karar 2026-11-29):** Oyuncu verisi **Türkiye'de** tutulur: kapalı testte evdeki sunucuda, canlıda Türkiye'de bir VPS'te. Böylece Türkiye'deki oyuncular için yurt dışına aktarım yok. Aşağıdaki notlar karar öncesi değerlendirme.
 - Mevcut sunucular (vega, site) **Almanya'da**.
