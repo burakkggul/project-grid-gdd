@@ -23,6 +23,7 @@ Bu dokümanda **v0** ile işaretlenen sayılar başlangıç önerisidir. Kesin d
 | 07 | [07-scope-roadmap.md](07-scope-roadmap.md) | MVP kapsamı, kapsam dışı, kilometre taşları |
 | 08 | [08-learning-roadmap.md](08-learning-roadmap.md) | Kilometre taşlarına bağlı öğrenme planı |
 | 09 | [09-market-analysis.md](09-market-analysis.md) | Pazar analizi: doğrudan rakipler, günlük bulmaca pazarı, Türkiye, çıkarımlar |
+| 10 | [10-monetization-study.md](10-monetization-study.md) | Ek: gelir modeli çalışması (hibrit reklam + satın alma, Ikizle+, Bot analizi, Sefer modu, senaryolar) |
 | — | [open-questions.md](open-questions.md) | Açık kararlar |
 
 ## Karar günlüğü
