@@ -254,7 +254,7 @@ Satın alma ve abonelik gelirinin doğru kaynağı oyun veritabanı (sunucuda do
 | **G3** | v1.2 | **Sefer modu**, jeton, güçlendiriciler, başarısızlık teklifi | Seviye üretimi (bot), harita ekranı, jeton defteri (sunucuda), seviye paketleri |
 | **G4** | v1.3 | Haftalık etkinlik + sezon kartı | Etkinlik takvimi, ödül yolu |
 
-[06 §5](06-monetization-analytics.md#5-analitik)'teki karar kuralı geçerli: kapalı testte D7 %10'un altındaysa önce çekirdek döngü düzeltilir, gelir aşamalarına geçilmez. G1 bu kuraldan muaf tutulabilir (açık soru #20): geçiş reklamı ve reklamları kaldır, çıkıştan itibaren gelir verisi toplamak için küçük bir iş.
+**Güncelleme (2026-12-02):** G0–G4'ün hepsi kapalı test döneminde yazıldı (geliştirici kararı, [karar günlüğü](README.md#karar-günlüğü)). Uygulamanın durumu §11'de. Aşamalar artık "ne zaman açılır" sırası: özellikler sunucudaki ayarla açılıp kapatılabildiği ölçüde kademeli açılır; [06 §5](06-monetization-analytics.md#5-analitik)'teki D7 kuralı ve §7.2 koruma kuralı açılış kararında geçerli.
 
 ## 9. Teknik ve hukuki notlar
 
@@ -268,14 +268,28 @@ Satın alma ve abonelik gelirinin doğru kaynağı oyun veritabanı (sunucuda do
 
 ## 10. Açık sorular (bu ek için)
 
-| # | Soru | Öneri |
+#20, #22, #23 ve #24 karara bağlandı ([karar günlüğü](README.md#karar-günlüğü), 2026-12-02). Açık kalanlar [open-questions.md](open-questions.md)'de: #21, #25, #26, #27.
+
+## 11. Uygulama durumu (2026-12-02)
+
+Bütün gelir kalemleri kodda var; hiçbiri skor, deneme, hamle, seri dondurucu ya da sıralama avantajı satmıyor. Depolar: `ikizle-core` 0.3.0, `ikizle-api`, `ikizle-app`.
+
+| Kalem | Uygulama | Not |
 |---|---|---|
-| 20 | G1 (geçiş reklamı + reklamları kaldır) çıkışta mı, KPI'lar kanıtlandıktan sonra mı? | Çıkışta, sıkı sıklık sınırıyla. Tutunmaya etkisi baştan ölçülür. |
-| 21 | Pratikte geçiş reklamı oyuncuyu kaçırır mı? | A/B testiyle ölç (§7.2 koruma kuralı). |
-| 22 | Seri onarma ödüllü reklamla olabilir mi ([02 §6](02-daily-and-competition.md#6-seri-streak) "dondurucu satılmaz")? | Ayda 1 kez reklamla evet, satın almayla hayır. |
-| 23 | Sefer modu ne zaman? | v1.2; tasarım M5'ten sonra, kapalı testte pratik modunun ne kadar oynandığına bakılarak. Pratik az oynanıyorsa Sefer öne alınır. |
-| 24 | Abonelik durumu: Pub/Sub (RTDN) mı, düzenli API sorgusu mu? | Önce sorgu; abone sayısı büyüyünce RTDN. |
-| 25 | AdMob dışı reklam ağları (aracılık) | Birkaç bin DAU'ya kadar yalnızca AdMob. |
+| Geçiş reklamı (§3.1) | Pratikte oyun bitince "Yeni oyun"da; Sefer'de seviye 10'dan sonra seviye geçişlerinde. İlk 2 gün yok, 2 oyunda ve 3 dakikada bir, ödüllüden sonra 3 dk yok, oturumda 6 | Kurallar `/api/v1/config` `ads` alanında; `interstitial: false` ile topluca kapanır. Reklamları kaldır ve Ikizle+'ta yok |
+| Ödüllü reklam (§4.5) | Pratikte undo (oyun başına en fazla 5), pratikte devam (+10 hamle / +15 sn, oyun başına 1), arşiv (günde 1), Bot analizi (günde 1), seri onarma (ayda 1), jeton (+20, günde 3), Sefer'de +5 hamle | Ikizle+ oyuncusu ödülü reklamsız alır. Sunucu reklamın izlendiğine güvenir, sınırları kendisi tutar (açık soru #26) |
+| Reklamları kaldır (§4.1) | Tek seferlik `remove_ads` | Play'de ürün geliştirici tarafından oluşturulur |
+| Ikizle+ (§4.2) | `ikizle_plus` aboneliği, temel planlar `monthly` ve `yearly`, denemeli teklif | Abonelik 6 saatte bir Play API'den sorgulanır (#24) |
+| Satın alma doğrulama (§9) | Sunucuda Play Developer API (servis hesabı JWT), onaylama ve tüketme sunucuda; haklar `/me`'de; "geri yükle" jetonu yeni hesaba taşır | Servis hesabı yoksa uç nokta 503, uygulama mağazayı göstermez |
+| Bot analizi (§4.3) | `engine analyze`: ışın araması (deterministik oyunda ileri bakış). Botun skoru, en büyük kayıp, kaçırılan kombolar herkese; hamle hamle karşılaştırma Ikizle+ ya da reklamla | Analiz önbelleğe alınır; 60 hamlelik oyun ~2,5 sn |
+| Arşiv (§5) | Gönderim süresi biten günler; son 7 gün herkese, eskisi Ikizle+ ya da günde bir reklamla (açılan gün kalıcı) | Sıralamaya ve seriye girmez; en iyi skor cihazda |
+| İstatistik ve tekrar (§4.2) | Geçmiş: sıra, yüzdelik, kurala göre ortalama (ücretsizde son 7 gün). Kapanan günün ilk 10 oyununun tekrarı (Ikizle+) | Tekrar gün ve ek süre bitmeden açılmaz |
+| Kozmetik (§4.4) | Kare temaları: klasik + okyanus, orman, gün batımı; tek tek, üçlü paket, 1.500 jeton ya da Ikizle+ | Yalnızca kare paleti değişir; paylaşım kartı temaları yok (paylaşım şimdilik metin) |
+| Jeton (§4.6) | Sunucuda defter. Kazanma: günlük bitirme +20, 7 günlük seri +50, Sefer yıldızı +10, reklam +20, paketler (500 / 1.200 / 3.000). Harcama: +5 hamle 100, çekiç 80, karıştır 60, sıradaki 2/4 40, tema 1.500 | Aynı neden ve kimlik iki kez yazılmaz |
+| Sefer (§5.1) | 200 seviye; kurallar sırayla öğretilir, sonra karışık; ilk 20 kolay, sonra her 7 seviyede bir zor. Hedefler (kare, puan, taş) ve yıldız eşikleri `engine adventure` ile zorluk botundan | Seviyeler uygulamaya gömülü; ilerleme sunucuyla eşitlenir; sonuç doğrulanmaz (açık soru #27). Can/enerji yok. İngilizce adı "Journey" |
+| Haftalık etkinlik ve sezon kartı (§5.2) | ISO haftası, haftanın kuralı (klasik dışı kurallar sırayla); puan = skor ÷ 10 (oyun başına 60, günde 300); 10 basamak; ücretli yol haftalık `season_pass` (tüketilir) ile, son basamakta dönüşümlü tema | Sıralama yok |
+
+**Geliştiricide (Play Console ve sunucu):** ürünler (`remove_ads`, `ikizle_plus` + `monthly`/`yearly` + 7 günlük deneme teklifi, `theme_ocean`, `theme_forest`, `theme_sunset`, `theme_pack`, `coins_small`, `coins_medium`, `coins_large`, `season_pass`), Play Console'da servis hesabına finansal veri ve sipariş izni, sunucuda `IKIZLE_PLAY_SERVICE_ACCOUNT_FILE`, AdMob'da geçiş reklam birimi (`gecis`, oluşturuldu), lisans testçileri. Gizlilik politikası ve Veri güvenliği formu (satın alma, yeni reklam türleri) aynı sürümde güncellenir.
 
 ## Kaynaklar
 

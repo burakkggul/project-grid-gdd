@@ -1,6 +1,6 @@
 # 06 · Gelir modeli, analitik ve büyüme
 
-> **Gözden geçiriliyor (2026-12-02):** §1–§4'teki gelir planı [10 · Gelir modeli çalışması](10-monetization-study.md) ekiyle yeniden ele alındı (hibrit reklam + satın alma, yeni modlar). Ek onaylanana kadar bu bölüm geçerli; çelişen yerlerde kararlar ekin açık sorularından (#20–#25) gelecek.
+> **Gözden geçiriliyor (2026-12-02):** §1–§4'teki gelir planı [10 · Gelir modeli çalışması](10-monetization-study.md) ekiyle yeniden ele alındı (hibrit reklam + satın alma, yeni modlar). Çelişen yerlerde ek 10 geçerli; uygulama durumu [ek 10 §11](10-monetization-study.md#11-uygulama-durumu-2026-12-02).
 
 ## 1. İlke
 Sütun 1 (adil rekabet) gereği, **sıralamaya etki eden hiçbir şey satılmaz ve reklamla kazanılmaz.** Para yalnızca görünüm, rahatlık ve destek içindir.
